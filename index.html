@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andy</title>
+<meta name="description" content="Andy，自主系统硕士生，做机器人的世界模型、规划和控制。">
+<link rel="canonical" href="https://andylin369.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andylin369.github.io/">
+<meta property="og:image" content="https://andylin369.github.io/assets/avatar.jpg">
+<meta property="og:title" content="Andy">
+<meta property="og:description" content="机器人的世界模型、规划和控制。项目和博客。">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="stylesheet" href="style.css">
+<script>
+// 浏览器语言里有中文就显示中文，否则显示英文；手动切换过就记住
+{let l;try{l=localStorage.lang}catch(e){}
+l=new URLSearchParams(location.search).get('lang')||l||((navigator.languages||[navigator.language]).some(x=>/^zh/i.test(x))?'zh':'en');
+document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.classList.add('js')}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home">Andy</a>
+  <nav>
+    <a href="#blog" data-for="blog"><span lang="zh">博客</span><span lang="en">Blog</span></a>
+    <a href="#projects" data-for="projects"><span lang="zh">项目</span><span lang="en">Projects</span></a>
+    <a href="#about" data-for="about"><span lang="zh">关于</span><span lang="en">About</span></a>
+    <button id="lang" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5z"/></svg><span lang="zh">EN</span><span lang="en">中文</span></button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ 首页 ============ -->
+<div class="view page" id="home"><div class="home">
+  <div class="me">
+    <!-- 头像：换成自己的照片，直接替换 assets/avatar.jpg（正方形） -->
+    <img class="avatar" src="assets/avatar.jpg" width="150" height="150" alt="Andy">
+    <div>
+      <h1>Andy</h1>
+      <div class="chips">
+        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.2a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span lang="zh">德国</span><span lang="en">Germany</span></span>
+        <a href="https://www.linkedin.com/in/zihua-lin-5938061b8"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 14.4l4.8-4.8M8 11l-2.3 2.3a3.5 3.5 0 0 0 5 5L13 16M11 8l2.3-2.3a3.5 3.5 0 0 1 5 5L16 13"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2><span lang="zh">关于</span><span lang="en">About</span></h2>
+    <div>
+      <p><span lang="zh">自主系统方向的硕士生，做机器人的世界模型：让机器人在动手之前，先看见下一秒。</span><span lang="en">I am a master’s student in autonomy technologies. I work on world models for robots, so that a robot can see the next second before it moves.</span></p>
+      <p><span lang="zh">也做规划和控制，另一个主要项目是让四足机器人 Spot 躲开会动的障碍物。</span><span lang="en">I also do planning and control. My other main project is getting the quadruped Spot to avoid moving obstacles.</span></p>
+      <a class="btn more" href="#about"><span lang="zh">更多关于我</span><span lang="en">More about me</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span lang="zh">教育</span><span lang="en">Education</span></h2>
+    <div class="cards">
+      <div class="card"><strong><span lang="zh">埃尔朗根-纽伦堡大学</span><span lang="en">FAU Erlangen-Nürnberg</span></strong><span class="sub"><span lang="zh">自主系统（Autonomy Technologies），硕士</span><span lang="en">Autonomy Technologies, master’s</span></span><span class="when"><span lang="zh">在读</span><span lang="en">In progress</span></span></div>
+      <div class="card"><strong><span lang="zh">沈阳航空航天大学</span><span lang="en">Shenyang Aerospace University</span></strong><span class="sub"><span lang="zh">机械设计制造及其自动化，本科</span><span lang="en">Mechanical design, manufacturing and automation, bachelor’s</span></span><span class="when"><span lang="zh">2019 – 2023</span><span lang="en">2019 – 2023</span></span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <h2><span lang="zh">项目</span><span lang="en">Projects</span></h2>
+    <div class="cards">
+      <a class="card" href="#thesis"><strong><span lang="zh">五个动子，四根线缆</span><span lang="en">Five movers, four cables</span></strong><span class="sub"><span lang="zh">训练世界模型，提前预测动子和线缆会怎么动，再决定怎么走。</span><span lang="en">A world model predicts how the movers and cables will move, so the planner can decide what to do next.</span></span><span class="when"><span lang="zh">硕士毕业设计，进行中</span><span lang="en">Master’s thesis, in progress</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="card" href="#spot"><strong><span lang="zh">让 Spot 躲开会动的障碍物</span><span lang="en">Getting Spot to avoid moving obstacles</span></strong><span class="sub"><span lang="zh">用模型预测控制提前避让，动态障碍物从一个扩展到任意多个。</span><span lang="en">Model predictive control that steers clear early, extended from one moving obstacle to any number.</span></span><span class="when"><span lang="zh">三人团队，2026</span><span lang="en">Team of three, 2026</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="card" href="#sfm"><strong><span lang="zh">从鱼眼视频到三维点云</span><span lang="en">From fisheye video to a 3D point cloud</span></strong><span class="sub"><span lang="zh">从标定、去畸变、特征匹配，一直做到稠密重建。</span><span lang="en">From calibration, undistortion and feature matching to dense reconstruction.</span></span><span class="when"><span lang="zh">五人团队，2024 – 2025</span><span lang="en">Team of five, 2024 – 2025</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <div class="card"><strong><span lang="zh">自动驾驶的局部轨迹规划与控制</span><span lang="en">Local trajectory planning and control for self-driving</span></strong><span class="when"><span lang="zh">本科毕业设计，2023</span><span lang="en">Bachelor’s thesis, 2023</span></span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span lang="zh">博客</span><span lang="en">Blog</span></h2>
+    <div class="cards posts">
+      <a class="post" href="#blog-doubt"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">结果好得出奇，先怀疑自己</span><span lang="en">Too good? Doubt yourself first</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="post" href="#blog-count"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">失败要数出来</span><span lang="en">Count the failures</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="post" href="#blog-collapse"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">没有崩，不等于学到了</span><span lang="en">Not collapsing is not learning</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+</div></div>
+
+<!-- ============ 毕业设计 ============ -->
+<article class="view page doc" id="thesis" data-nav="projects">
+  <div>
+  <a class="btn back" href="#home"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">返回首页</span><span lang="en">Home</span></a>
+  <h1><span lang="zh">五个动子，四根线缆</span><span lang="en">Five movers, four cables</span></h1>
+  <p class="meta"><span lang="zh">硕士毕业设计，FAU 的 FAPS 研究所，进行中。用到 Python、PyTorch、MuJoCo。</span><span lang="en">Master’s thesis at the FAPS institute, FAU, in progress. Uses Python, PyTorch and MuJoCo.</span></p>
+
+  <h2 id="thesis-problem"><span lang="zh">问题</span><span lang="en">The problem</span></h2>
+  <p><span lang="zh">五个平面动子要同时开到各自的目标，中间连着四根软线缆。一个动子怎么走，会拖动线缆，也会改变别的动子还能不能过去。</span><span lang="en">Five planar movers must reach their goals at the same time while four soft cables tie them together. Every move drags a cable along and changes where the others can still go.</span></p>
+  <figure class="fig">
+    <svg class="sketch" viewBox="0 0 480 280" role="img" aria-labelledby="sketchCap">
+      <path class="b-grid" d="M50 0V280M130 0V280M210 0V280M290 0V280M370 0V280M450 0V280M0 50H480M0 130H480M0 210H480"/>
+      <path class="b-case" d="M275 137C240 200 205 150 165 181"/><path class="b-cable" d="M275 137C240 200 205 150 165 181"/><g class="b-m hit" transform="translate(150 185)"><rect x="-15" y="-15" width="30" height="30" rx="6"/><text y="5.5">2</text></g>
+      <path class="b-case" d="M275 126C235 62 175 112 125 63"/><path class="b-cable" d="M275 126C235 62 175 112 125 63"/><path class="b-case" d="M305 124C340 62 370 112 410 65"/><path class="b-cable" d="M305 124C340 62 370 112 410 65"/><path class="b-case" d="M304 139C335 200 372 152 401 211"/><path class="b-cable" d="M304 139C335 200 372 152 401 211"/>
+      <path class="b-next" d="M274 134C236 182 200 202 150 195S96 216 71 227"/>
+      <path class="b-cmd" d="M106 77L59 209M57 201.3L59 209L65.5 204.3"/>
+      <g class="b-goal" transform="translate(55 228)"><rect x="-15" y="-15" width="30" height="30" rx="6"/><text y="5.5">1</text></g>
+      <g class="b-m me" transform="translate(110 60)"><rect x="-15" y="-15" width="30" height="30" rx="6"/><text y="5.5">1</text></g><g class="b-m" transform="translate(425 62)"><rect x="-15" y="-15" width="30" height="30" rx="6"/><text y="5.5">3</text></g><g class="b-m" transform="translate(290 130)"><rect x="-15" y="-15" width="30" height="30" rx="6"/><text y="5.5">0</text></g><g class="b-m" transform="translate(415 215)"><rect x="-15" y="-15" width="30" height="30" rx="6"/><text y="5.5">4</text></g>
+    </svg>
+    <figcaption id="sketchCap"><span lang="zh">示意图。方块是动子，曲线是线缆。1 号直接开向虚线框里的目标，它的线缆就会压到 2 号。</span><span lang="en">Schematic. Squares are movers, curves are cables. If mover 1 drives straight to its goal, the dashed square, its cable ends up on mover 2.</span></figcaption>
+  </figure>
+  <p><span lang="zh">只给每个动子单独找路不够，得提前知道线缆会到哪里，谁会卡住谁。</span><span lang="en">Finding a path for each mover on its own is not enough. You need to know in advance where the cables will end up and who will block whom.</span></p>
+
+  <h2 id="thesis-method"><span lang="zh">做法</span><span lang="en">Approach</span></h2>
+  <p><span lang="zh">我训练的世界模型读入过去一小段时间的状态和接下来的动作，预测五个动子和四根线缆会怎么动。规划时先在模型里推演，再决定真的怎么走。</span><span lang="en">I train a world model. Given the recent past and the next actions, it predicts how the five movers and four cables will move. The planner tries an action in the model first, then decides what to do for real.</span></p>
+  <p><span lang="zh">每个动子、每个线缆点是一个 token，用注意力学它们之间的影响。训练时让模型连续往前推很多步，提前见到自己的误差。</span><span lang="en">Each mover and each cable point is one token, and attention learns how they affect each other. Training unrolls the model over many steps, so it meets its own errors early.</span></p>
+  <p><span lang="zh">同时比较几条路线：公式加学到的修正、全部靠学、在潜空间里预测。评判标准是选出来的动作好不好，不只看预测误差。</span><span lang="en">I compare several routes: formulas plus a learned correction, fully learned, and prediction in a latent space. What counts is how good the chosen actions are, not only the prediction error.</span></p>
+
+  <h2 id="thesis-mine"><span lang="zh">我做的部分</span><span lang="en">My part</span></h2>
+  <p><span lang="zh">采集“同一起点、不同动作”的数据，训练并比较这些模型，设计评测方法。仿真环境、原规划器和规则层来自 <a href="https://doi.org/10.3389/fmech.2026.1910151">Streloke 等人 2026 年的论文</a>。</span><span lang="en">I collect the “same start, different action” data, train and compare these models, and design the evaluation. The simulation, the original planner and the rule layer come from <a href="https://doi.org/10.3389/fmech.2026.1910151">Streloke et al., 2026</a>.</span></p>
+
+  <h2 id="thesis-status"><span lang="zh">进展</span><span lang="en">Status</span></h2>
+  <p><span lang="zh">目前都在仿真里做，闭环实验还在进行。线缆位置是直接从仿真里读的，上真机要先解决用相机估计。结果等毕设完成后放上来。</span><span lang="en">Everything is in simulation so far, and closed-loop tests are under way. Cable positions are read straight from the simulator, so a real system would first need to estimate them from cameras. Results will follow once the thesis is done.</span></p>
+  <a class="next" href="#spot"><span class="when"><span lang="zh">下一个项目</span><span lang="en">Next project</span></span><strong><span lang="zh">让 Spot 躲开会动的障碍物</span><span lang="en">Getting Spot to avoid moving obstacles</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</article>
+
+<!-- ============ Spot ============ -->
+<article class="view page doc" id="spot" data-nav="projects">
+  <div>
+  <a class="btn back" href="#home"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">返回首页</span><span lang="en">Home</span></a>
+  <h1><span lang="zh">让 Spot 躲开会动的障碍物</span><span lang="en">Getting Spot to avoid moving obstacles</span></h1>
+  <p class="meta"><span lang="zh">三人团队项目，FAU 自动控制教席，2026 年。用到 Python、C++、GRAMPC 和 Spot&nbsp;SDK。</span><span lang="en">Team of three, Chair of Automatic Control, FAU, 2026. Uses Python, C++, GRAMPC and the Spot&nbsp;SDK.</span></p>
+
+  <h2 id="spot-replay"><span lang="zh">一次仿真的回放</span><span lang="en">One run, replayed</span></h2>
+  <figure class="fig">
+    <svg id="lab" viewBox="60 250 1160 1000" role="img" aria-labelledby="labCap"></svg>
+    <div class="ctl"><button id="labPlay" type="button" class="play" aria-label="播放 / Play"></button><div class="track"><div id="labMarks" aria-hidden="true"></div><input id="labT" type="range" min="0" max="417" step="any" value="262" aria-label="时间 / Time"></div><output id="labOut" for="labT"></output></div>
+    <figcaption id="labCap"><span lang="zh">散点是 Spot 自己建的实验室点云地图。蓝色是 Spot 和它走过的路，圆圈是障碍物，虚线是往前 5 秒的预测。进度条上的粗段，是安全过滤器接管的时刻。</span><span lang="en">The scattered points are Spot’s own point-cloud map of the lab. Blue is Spot and the path it took, circles are the obstacles, dashed lines are the five-second forecasts. Thick stretches on the timeline mark when the safety filter took over.</span></figcaption>
+  </figure>
+  <dl class="nums">
+    <div><dt><span lang="zh">到达终点</span><span lang="en">to the goal</span></dt><dd>41.7 <small><span lang="zh">秒</span><span lang="en">s</span></small></dd></div>
+    <div><dt><span lang="zh">接触</span><span lang="en">contacts</span></dt><dd>0 <small><span lang="zh">次</span><span lang="en"></span></small></dd></div>
+    <div><dt><span lang="zh">最近距离</span><span lang="en">closest gap</span></dt><dd>0.17 <small><span lang="zh">米</span><span lang="en">m</span></small></dd></div>
+    <div><dt><span lang="zh">MPC 平均求解</span><span lang="en">mean MPC solve</span></dt><dd>8.9 <small><span lang="zh">毫秒</span><span lang="en">ms</span></small></dd></div>
+  </dl>
+
+  <h2 id="spot-method"><span lang="zh">做法</span><span lang="en">Approach</span></h2>
+  <p><span lang="zh">RRT* 先找一条路，模型预测控制（MPC）每 100 毫秒求解一次，沿着路走、提前避让，安全过滤器在发指令前再检查一遍。</span><span lang="en">RRT* finds a path, model predictive control (MPC), solved every 100&nbsp;ms, follows it and steers clear early, and a safety filter checks every command before it goes out.</span></p>
+
+  <h2 id="spot-mine"><span lang="zh">我做的部分</span><span lang="en">My part</span></h2>
+  <p><span lang="zh">把动态障碍物从一个扩展到任意多个。每个障碍物配一个卡尔曼滤波器，往前预测 5 秒，变成 MPC 里的代价和约束。</span><span lang="en">Going from one moving obstacle to any number of them. Each gets its own Kalman filter and a five-second forecast, which becomes a cost and a constraint in the MPC.</span></p>
+
+  <h2 id="spot-limits"><span lang="zh">边界</span><span lang="en">Limits</span></h2>
+  <p><span lang="zh">上面是仿真，三个障碍物匀速移动，最快 0.15 米每秒。换一张地图，用录制的真实障碍物，17 次里有 4 次碰上：它会突然加速到约 1 米每秒，匀速预测就跟不上了。多障碍物的版本还没有上过真机。</span><span lang="en">This is a simulation with three obstacles at constant speed, 0.15&nbsp;m/s at most. On another map, with a recorded real obstacle, 4 of 17 runs ended in contact: the obstacle suddenly speeds up to about 1&nbsp;m/s, and a constant-velocity forecast falls behind. The multi-obstacle version has not run on the real robot yet.</span></p>
+  <a class="next" href="#sfm"><span class="when"><span lang="zh">下一个项目</span><span lang="en">Next project</span></span><strong><span lang="zh">从鱼眼视频到三维点云</span><span lang="en">From fisheye video to a 3D point cloud</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</article>
+
+<!-- ============ 三维重建 ============ -->
+<article class="view page read" id="sfm" data-nav="projects">
+  <a class="btn back" href="#home"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">返回首页</span><span lang="en">Home</span></a>
+  <h1><span lang="zh">从鱼眼视频到三维点云</span><span lang="en">From fisheye video to a 3D point cloud</span></h1>
+  <p class="meta"><span lang="zh">五人团队项目，FAU 多媒体通信与信号处理教席，2024 到 2025 年。</span><span lang="en">Team of five, Chair of Multimedia Communications and Signal Processing, FAU, 2024 to 2025.</span></p>
+  <figure class="pair">
+    <img src="assets/sfm-fisheye.jpg" width="720" height="863" loading="lazy" alt="鱼眼相机拍的停车场、楼和松树 / Fisheye frame of a car park, a building and pines">
+    <img src="assets/sfm-cloud.png" width="800" height="394" loading="lazy" alt="同一地点重建出的三维点云 / Point cloud reconstructed from the same place">
+    <figcaption><span lang="zh">一帧鱼眼画面，和同一地点重建出的点云。</span><span lang="en">One fisheye frame, and the point cloud reconstructed from the same place.</span></figcaption>
+  </figure>
+  <p><span lang="zh">先用棋盘格标定鱼眼相机、校正畸变，再用 SIFT、FLANN 和 RANSAC 匹配特征，最后在 COLMAP 里做三角化、光束平差和稠密重建。</span><span lang="en">We calibrated the fisheye camera with a checkerboard, removed the distortion, matched features with SIFT, FLANN and RANSAC, then used COLMAP for triangulation, bundle adjustment and dense reconstruction.</span></p>
+  <a class="next" href="#thesis"><span class="when"><span lang="zh">下一个项目</span><span lang="en">Next project</span></span><strong><span lang="zh">五个动子，四根线缆</span><span lang="en">Five movers, four cables</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</article>
+
+<!-- ============ 博客 ============ -->
+<div class="view page read" id="blog" data-nav="blog">
+  <h1><span lang="zh">博客</span><span lang="en">Blog</span></h1>
+  <div class="cards posts">
+    <a class="post" href="#blog-doubt"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">结果好得出奇，先怀疑自己</span><span lang="en">Too good? Doubt yourself first</span></strong><span class="sub"><span lang="zh">控制器偷看了 0.1 秒的未来。</span><span lang="en">The controller had peeked 0.1 seconds into the future.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="post" href="#blog-count"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">失败要数出来</span><span lang="en">Count the failures</span></strong><span class="sub"><span lang="zh">17 次里有 4 次碰上，之前没有人数过。</span><span lang="en">4 of 17 runs ended in contact, and nobody had counted.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="post" href="#blog-collapse"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">没有崩，不等于学到了</span><span lang="en">Not collapsing is not learning</span></strong><span class="sub"><span lang="zh">表征好不好，要看它帮不帮得上后面的任务。</span><span lang="en">A representation is only as good as the task it helps.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</div>
+
+<!-- 写新文章：复制下面任意一个 <article>，改 id、日期和内容，再到上面的列表和首页各加一行 -->
+<article class="view page read" id="blog-doubt" data-nav="blog">
+  <a class="btn back" href="#blog"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">全部文章</span><span lang="en">All posts</span></a>
+  <h1><span lang="zh">结果好得出奇，先怀疑自己</span><span lang="en">Too good? Doubt yourself first</span></h1>
+  <p class="meta"><span lang="zh">2026 年 12 月</span><span lang="en">December 2026</span></p>
+  <p><span lang="zh">做 Spot 避障时，早期的仿真顺得有点过头。后来发现，控制器在求解之前就读到了下一帧的测量，等于偷看了 0.1 秒的未来。</span><span lang="en">Our early Spot simulations went a little too well. It turned out that the controller read the next measurement before it solved, which amounts to a 0.1-second peek into the future.</span></p>
+  <p><span lang="zh">改起来不难：先测量，再预测，再执行，严格按这个顺序。难的是想到去查。</span><span lang="en">The fix was easy: measure, then predict, then act, strictly in that order. The hard part was thinking of checking.</span></p>
+  <p><span lang="zh">所以现在看到漂亮的曲线，我会先问：每个信息是哪一刻才知道的？训练和测试有没有共用数据？换一个最笨的方法，分数会差多少？</span><span lang="en">So when a curve looks beautiful now, I first ask: when did each piece of information become known? Do training and test share any data? How much worse would the simplest possible method do?</span></p>
+  <a class="next" href="#blog-count"><span class="when"><span lang="zh">下一篇</span><span lang="en">Next post</span></span><strong><span lang="zh">失败要数出来</span><span lang="en">Count the failures</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</article>
+
+<article class="view page read" id="blog-count" data-nav="blog">
+  <a class="btn back" href="#blog"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">全部文章</span><span lang="en">All posts</span></a>
+  <h1><span lang="zh">失败要数出来</span><span lang="en">Count the failures</span></h1>
+  <p class="meta"><span lang="zh">2026 年 12 月</span><span lang="en">December 2026</span></p>
+  <p><span lang="zh">Spot 的求解器找不到可行解时，程序会直接退出。那几次一直被记成“没跑完”。</span><span lang="en">When the solver on our Spot project found no feasible solution, the program simply quit. We filed those runs as unfinished.</span></p>
+  <p><span lang="zh">改成继续跑，并把每次接触都记下来以后，才看到：用录制的真实障碍物，17 次里有 4 次碰上。障碍物会突然加速到约 1 米每秒，匀速预测跟不上。</span><span lang="en">Once we let it continue and logged every contact, the picture changed: with a recorded real obstacle, 4 of 17 runs ended in contact. The obstacle suddenly speeds up to about 1&nbsp;m/s, and a constant-velocity forecast falls behind.</span></p>
+  <p><span lang="zh">没有被数到的失败，看起来就像没有失败。所以现在报结果，我会把失败次数和总次数写在一起。</span><span lang="en">A failure nobody counts looks just like no failure. So when I report a result now, I write the number of failures next to the number of runs.</span></p>
+  <a class="next" href="#blog-collapse"><span class="when"><span lang="zh">下一篇</span><span lang="en">Next post</span></span><strong><span lang="zh">没有崩，不等于学到了</span><span lang="en">Not collapsing is not learning</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</article>
+
+<article class="view page read" id="blog-collapse" data-nav="blog">
+  <a class="btn back" href="#blog"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">全部文章</span><span lang="en">All posts</span></a>
+  <h1><span lang="zh">没有崩，不等于学到了</span><span lang="en">Not collapsing is not learning</span></h1>
+  <p class="meta"><span lang="zh">2026 年 12 月</span><span lang="en">December 2026</span></p>
+  <p><span lang="zh">训练一个小的潜空间世界模型，让表征不崩塌并不算难。难的是证明它学到了规律。</span><span lang="en">Training a small latent world model without its representation collapsing is not the hard part. Showing that it learned something is.</span></p>
+  <p><span lang="zh">只看预测误差也不够。做模型强化学习的人早就指出，预测得准，不一定控制得好（<a href="https://arxiv.org/abs/2002.04523">Lambert 等，2020</a>）。</span><span lang="en">Prediction error alone is not enough either. Work on model-based reinforcement learning has shown that a model that predicts well does not always control well (<a href="https://arxiv.org/abs/2002.04523">Lambert et al., 2020</a>).</span></p>
+  <p><span lang="zh">加上动作以后更难分辨：进步可能来自表征，也可能只来自“知道了动作”这个条件。要把两者分开，得有专门的对照。</span><span lang="en">Adding actions makes it harder to tell. The gain may come from the representation, or merely from knowing the action. Separating the two takes a dedicated control.</span></p>
+  <p><span lang="zh">所以表征好不好，我不看它崩没崩，看它有没有真的帮到后面的任务。</span><span lang="en">So I do not judge a representation by whether it collapsed. I judge it by whether it helps the task that comes after it.</span></p>
+  <a class="next" href="#blog-doubt"><span class="when"><span lang="zh">下一篇</span><span lang="en">Next post</span></span><strong><span lang="zh">结果好得出奇，先怀疑自己</span><span lang="en">Too good? Doubt yourself first</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</article>
+
+<!-- ============ 关于 ============ -->
+<div class="view page doc" id="about" data-nav="about">
+  <div>
+  <h1><span lang="zh">关于我</span><span lang="en">About me</span></h1>
+  <p><span lang="zh">我本科学机械，毕业设计做自动驾驶的局部轨迹规划与控制。到 FAU 读硕士以后，先做了三维重建，又做了 Spot 的动态避障，现在的毕业设计做世界模型。规划和控制是一直没有断的那条线。</span><span lang="en">I studied mechanical engineering and wrote my bachelor’s thesis on local trajectory planning and control for self-driving. As a master’s student at FAU I worked on 3D reconstruction, then on obstacle avoidance for Spot, and now on world models. Planning and control run through all of it.</span></p>
+  <p><span lang="zh">我想做的，是能在真实机器人上稳定跑起来的规划和控制，以及真正帮机器人做决定的世界模型。</span><span lang="en">What I want to build is planning and control that runs reliably on real robots, and world models that truly help a robot decide.</span></p>
+  <h2 id="about-skills"><span lang="zh">工具和语言</span><span lang="en">Tools and languages</span></h2>
+  <p><span lang="zh">项目里用到 Python、PyTorch、MuJoCo、C++、GRAMPC、Spot&nbsp;SDK 和 COLMAP。中文是母语，日常做研究用英语。</span><span lang="en">My projects use Python, PyTorch, MuJoCo, C++, GRAMPC, the Spot&nbsp;SDK and COLMAP. Chinese is my first language, and I work in English.</span></p>
+  <h2 id="about-off"><span lang="zh">场外</span><span lang="en">Off the field</span></h2>
+  <p><span lang="zh">喜欢足球、羽毛球和乒乓球，也喜欢徒步和旅行。看球和做世界模型有点像，都要先猜下一秒。</span><span lang="en">I like football, badminton and table tennis, and I like hiking and travelling. Watching a ball is a bit like building a world model: you have to guess the next second.</span></p>
+  <h2 id="about-places"><span lang="zh">去过的地方</span><span lang="en">Places</span></h2>
+  <svg id="map" viewBox="0 0 760 400" role="img" aria-label="沈阳到埃尔朗根的航线 / Route from Shenyang to Erlangen"></svg>
+  <p><span lang="zh">从沈阳到埃尔朗根，直线 7,911 公里。本科四年在沈阳，现在住在埃尔朗根。2026 年在纽伦堡的 PCIM 展会上做过中英翻译。其他地方之后补上。</span><span lang="en">Shenyang to Erlangen is 7,911&nbsp;km in a straight line. I spent four years in Shenyang and live in Erlangen now. In 2026 I interpreted between Chinese and English at the PCIM trade fair in Nuremberg. More places to come.</span></p>
+  <h2 id="about-photos"><span lang="zh">摄影</span><span lang="en">Photography</span></h2>
+  <div class="shots" id="shots"></div>
+  <p class="note" id="shotsNote"><span lang="zh">照片整理好就放上来。</span><span lang="en">Photos will go here once they are sorted.</span></p>
+  <h2 id="about-contact"><span lang="zh">联系</span><span lang="en">Contact</span></h2>
+  <p><a href="https://www.linkedin.com/in/zihua-lin-5938061b8">LinkedIn</a></p>
+</div></div>
+</main>
+
+<footer class="foot"><span>© 2026 Andy</span><a href="https://www.linkedin.com/in/zihua-lin-5938061b8">LinkedIn</a></footer>
+
+<script>
+/* 页面切换：#thesis 这样的地址显示对应的一页；地址指向页内小标题时，先显示那一页再滚过去 */
+{
+const views=[...document.querySelectorAll('.view')],home=document.getElementById('home'),nav=[...document.querySelectorAll('[data-for]')];
+let now=null,homeY=0;history.scrollRestoration='manual';
+const title=()=>{const h=now===home?null:now.querySelector('h1');document.title=(h?[...h.children].find(s=>s.lang===document.documentElement.lang.slice(0,2)).textContent+' | ':'')+'Andy'};
+const go=()=>{
+  const at=document.getElementById(decodeURIComponent(location.hash.slice(1))),v=at?.closest('.view')||home,moved=now!==v;
+  if(now===home&&moved)homeY=scrollY;                      // 回首页时回到刚才看到的位置
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  const tab=at?.id==='projects'?'projects':v.dataset.nav;
+  nav.forEach(a=>a.dataset.for===tab?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  if(at&&at!==v)at.scrollIntoView({behavior:moved?'instant':'auto'});
+  else if(moved)scrollTo({top:v===home?homeY:0,behavior:'instant'});
+  if(now&&moved&&at===v&&v!==home){const h=v.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
+  now=v;title();dispatchEvent(new CustomEvent('view',{detail:v.id}));
+};
+document.querySelector('.brand').addEventListener('click',()=>{homeY=0;if(now===home)scrollTo({top:0})});
+addEventListener('hashchange',go);addEventListener('relabel',title);go();
+}
+</script>
+<script src="photos/list.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
