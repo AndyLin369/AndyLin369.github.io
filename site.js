@@ -77,6 +77,18 @@ const paint=()=>{
 new ResizeObserver(paint).observe(svg);redraw.push(paint);
 }
 
+/* ---- 毕设：框架图里的小图（取自 DATA.fork 的真实记录）和层与层之间的放大线 ---- */
+{
+const F=DATA.fork,[NV,NT,NP]=F.shape,P=i16(F.b64),raw=(v,k,p)=>{const i=(v*NT*NP+k*NP+p)*2;return[P[i]/10+14,350-P[i+1]/10]},best=F.runs.reduce((b,r,i)=>r.n<F.runs[b].n?i:b,0),R=[...Array(NV).keys()].sort((a,b)=>(a===best)-(b===best));
+const scene=(s,v,k,c)=>{let o=5;for(const n of F.seg){el('path',{class:c,d:smooth([...Array(n)].map((_,j)=>raw(v,k,o+j)))},s);o+=n}for(let i=0;i<5;i++){const p=raw(v,k,i);el('rect',{class:c,x:p[0]-17,y:p[1]-17,width:34,height:34,rx:7},s)}};
+const pics={state:s=>scene(s,0,0,'g'),paths:s=>{scene(s,0,0,'f');for(const v of R)for(const i of[0,2,3,4])el('path',{class:(v===best?'q':'p')+' d',d:line([...Array(NT)].map((_,k)=>raw(v,k,i)))},s)},ends:s=>{for(const v of R)scene(s,v,NT-1,v===best?'q':'p')},
+  cost:s=>F.runs.forEach((r,i)=>el('rect',{class:i===best?'b1':'b0',x:62,y:40+i*52,width:r.n*7.2,height:32,rx:7},s))};
+for(const s of document.querySelectorAll('.th'))pics[s.dataset.th](s);
+const box=$('#arch'),Z=$('#archZ'),zoom=()=>{const b=box.getBoundingClientRect();if(!b.width)return;Z.replaceChildren();
+  for(const[a,c]of[['#abWM','#lv2'],['#abPH','#lv3']]){const p=$(a).getBoundingClientRect(),q=$(c).getBoundingClientRect(),x=v=>(v-b.left-box.clientLeft).toFixed(1),y=v=>(v-b.top-box.clientTop).toFixed(1);el('path',{d:`M${x(p.left+8)} ${y(p.bottom)}L${x(q.left+12)} ${y(q.top)}H${x(q.right-12)}L${x(p.right-8)} ${y(p.bottom)}Z`},Z)}};
+new ResizeObserver(zoom).observe(box);redraw.push(()=>requestAnimationFrame(zoom));
+}
+
 /* ---- 毕设：模型想象的未来和真实仿真 ---- */
 {
 const D=DATA.dream,[,NT,NP]=D.shape,P=i16(D.b64),svg=$('#dream');let now=0;
