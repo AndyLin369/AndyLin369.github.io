@@ -1,4 +1,4 @@
-/* 这个文件做三件事：按真实数据画图（Spot、学习曲线、地图）、放跑步视频，放照片，切换中英文。
+/* 这个文件做三件事：按真实数据画图（毕设、Spot、跑步、地图），放照片，切换中英文。
    页面之间的切换写在 index.html 最后。 */
 {
 const $=(s,r=document)=>r.querySelector(s),NS='http://www.w3.org/2000/svg';
@@ -8,6 +8,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const i16=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Int16Array(u.buffer)};
 const zh=()=>document.documentElement.lang!=='en',t=(a,b)=>zh()?a:b;
 const redraw=[];                                   // 切换语言时要重写的文字
+const smooth=q=>{let d=`M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`;for(let i=1;i<q.length-1;i++){const a=q[i],b=q[i+1];d+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}`}const z=q.at(-1);return d+`L${z[0].toFixed(1)} ${z[1].toFixed(1)}`};
 const line=q=>'M'+q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
 const seen=(e,f)=>{const o=new IntersectionObserver(x=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:.4});o.observe(e)};
 
@@ -22,6 +23,94 @@ function player({btn,bar,out,max,secs,draw,label}){
   bar.addEventListener('input',()=>{stop();v=+bar.value;paint()});
   redraw.push(paint);paint();
   return{play,set v(x){stop();v=x;paint()},len(m,s){stop();max=m;secs=s;bar.max=m;v=0}};
+}
+
+/* ---- 毕设：五个动子、四根线缆 ---- */
+{
+const F=DATA.fork,[,NT,NP]=F.shape,P=i16(F.b64),svg=$('#fork');
+const raw=(v,k,p)=>{const i=(v*NT*NP+k*NP+p)*2;return[P[i]/10+14,350-P[i+1]/10]};       // 数据是毫米，画布 1 个单位是 1 厘米
+const pt=(v,u,p)=>{const a=Math.floor(u),b=Math.min(NT-1,a+1),f=u-a,A=raw(v,a,p),B=raw(v,b,p);return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]};
+const names=[['照旧','No change'],['停住','Stop'],['速度减半','Half speed'],['左转 30°','Left 30°'],['右转 30°','Right 30°'],['后退','Reverse']];
+const cmd=[[-.3,-.95],[0,0],[-.15,-.48],[.22,-.98],[-.74,-.68],[.15,.48]];              // 4 号最初 5 步的指令
+let d='';for(let m=0;m<4;m++)d+=`M${14+m*100} -50V420M-50 ${350-m*100}H450`;el('path',{d,class:'b-grid'},svg);
+const ghosts=el('g',{class:'b-ghost'},svg),arrow=el('g',{class:'b-cmd'},svg);
+const rope=()=>{const a=el('path',{class:'b-case'},svg),b=el('path',{class:'b-cable'},svg);return d=>{a.setAttribute('d',d);b.setAttribute('d',d)}};
+const box=i=>{const m=el('g',{class:'b-m'+(i===4?' me':'')},svg);el('rect',{x:-15,y:-15,width:30,height:30,rx:6},m);el('text',{y:5},m).textContent=i;return m};
+const cab=[],M=[];cab[0]=rope();M[1]=box(1);for(const k of[1,2,3])cab[k]=rope();for(const i of[2,3,0,4])M[i]=box(i);   // 先画 1 号，线缆才会压在它上面
+let run=0;
+const draw=u=>{
+  let o=5;F.seg.forEach((n,k)=>{const q=[];for(let j=0;j<n;j++)q.push(pt(run,u,o+j));o+=n;cab[k](smooth(q))});
+  for(let i=0;i<5;i++){const p=pt(run,u,i);M[i].setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`)}
+  M[1].classList.toggle('hit',u>=1&&F.runs[run].hit[Math.ceil(u)-1]===1)};
+const fan=()=>{
+  ghosts.replaceChildren();F.runs.forEach((r,v)=>{if(v!==run)for(const i of[0,4]){const e=raw(v,NT-1,i);el('rect',{x:e[0]-15,y:e[1]-15,width:30,height:30,rx:6},ghosts)}});
+  arrow.replaceChildren();const s=raw(0,0,4),[cx,cy]=cmd[run];
+  if(cx||cy){const x=s[0]+cx*44,y=s[1]-cy*44,a=Math.atan2(y-s[1],x-s[0]);el('path',{d:`M${s[0]} ${s[1]}L${x} ${y}M${x-7*Math.cos(a-.6)} ${y-7*Math.sin(a-.6)}L${x} ${y}L${x-7*Math.cos(a+.6)} ${y-7*Math.sin(a+.6)}`},arrow)}};
+fan();
+const pl=player({btn:$('#forkPlay'),bar:$('#forkT'),out:$('#forkOut'),max:NT-1,secs:3.6,draw,label:v=>(v*.018).toFixed(2)+t(' 秒',' s')});
+const opts=()=>{$('#opts').innerHTML=F.runs.map((r,i)=>`<label><input type="radio" name="cmd" id="cmd${i}" value="${i}"${i===run?' checked':''}><span>${t(...names[i])}</span><i style="width:${r.n*2}%"></i><b>${(r.n*.018).toFixed(2)}${t(' 秒',' s')}</b></label>`).join('')};
+opts();redraw.push(opts);
+$('#opts').addEventListener('change',e=>{run=+e.target.value;fan();calm?(pl.v=NT-1):pl.play(0)});
+if(calm)pl.v=NT-1;else seen(svg,()=>pl.play(0));
+}
+
+/* ---- 毕设：线缆误差随时间 ---- */
+{
+const E=DATA.err,svg=$('#errt'),X0=E.steps.map(k=>k*.018),all=[['hybrid','混合','hybrid'],['learned','全学习','fully learned'],['latent','潜空间','latent']];
+const paint=()=>{
+  const w=svg.clientWidth;if(!w)return;
+  const s=w<480,h=s?250:280,l=30,r=s?14:18,X=v=>l+v/1.62*(w-l-r),Y=v=>h-30-v/35*(h-62);
+  set(svg,{viewBox:`0 0 ${w} ${h}`,height:h});svg.replaceChildren();
+  const txt=(x,y,v,a='start',c='')=>{const e=el('text',{x,y,'text-anchor':a,class:c},svg);e.textContent=v;return e},P=q=>line(q.map((v,i)=>[X(X0[i]),Y(v)]));
+  for(const v of[0,10,20,30]){el('path',{d:`M${l} ${Y(v)}H${w-r}`,class:'c-grid'},svg);txt(l-9,Y(v)+4.5,v,'end')}
+  for(const v of[0,.45,.9,1.62])txt(X(v),h-8,v?v+t(' 秒',' s'):'0',v===1.62?'end':v?'middle':'start');
+  txt(0,15,t('线缆误差（厘米）','Cable error (cm)'),'start','c-name');
+  el('path',{d:`M${X(.45)} ${Y(0)}V${Y(31)}`,class:'c-goal'},svg);txt(X(.45)+7,Y(31)+5,t('训练到这里','trained up to here'));
+  el('path',{d:P(E.base),class:'c-base'},svg);for(const[k]of all)el('path',{d:P(E[k]),class:'c-learn'},svg);
+  txt(w-r,Y(25.6),t('运动学基线','kinematic baseline'),'end','c-name');txt(w-r,Y(s?11.6:12.4),s?t('三种学习模型','three learned models'):t('三种学习模型，几乎重合','three learned models, almost the same'),'end','c-pri');
+  const tip=el('g',{class:'c-tip'},svg),hair=el('path',{},tip),bg=el('rect',{rx:8},tip),T=[0,1,2,3,4].map(()=>el('text',{},tip));tip.style.display='none';
+  svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)*w/b.width;let i=0;X0.forEach((v,j)=>{if(Math.abs(X(v)-x)<Math.abs(X(X0[i])-x))i=j});
+    const L=[X0[i].toFixed(2)+t(' 秒',' s'),...[['base','基线','baseline'],...all].map(([k,a,c])=>t(a,c)+' '+E[k][i].toFixed(1))];tip.style.display='';T.forEach((q,j)=>q.textContent=L[j]);
+    const tw=Math.max(...T.map(q=>q.getBBox().width))+22,px=X(X0[i]),tx=px+12+tw>w?px-12-tw:px+12,ty=34;
+    hair.setAttribute('d',`M${px} ${Y(31)}V${Y(0)}`);set(bg,{x:tx,y:ty,width:tw,height:104});T.forEach((q,j)=>set(q,{x:tx+11,y:ty+20+j*18.5}))};
+  svg.onpointerleave=()=>tip.style.display='none'};
+new ResizeObserver(paint).observe(svg);redraw.push(paint);
+}
+
+/* ---- 毕设：模型想象的未来和真实仿真 ---- */
+{
+const D=DATA.dream,[,NT,NP]=D.shape,P=i16(D.b64),svg=$('#dream');let now=0;
+const W=340,H=356,x0=2.15,y1=3.72,raw=(w,k,p)=>{const i=((w*NT+k)*NP+p)*2;return[(P[i]/1000-x0)*100,(y1-P[i+1]/1000)*100]};
+const at=(w,u,p)=>{const a=Math.floor(u),b=Math.min(NT-1,a+1),f=u-a,A=raw(w,a,p),B=raw(w,b,p);return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]};
+let G=[];
+const build=()=>{const w=svg.clientWidth;if(!w)return;const col=w<480,k=col?1:2;if(G.k!==k){
+  svg.replaceChildren();G=[];G.k=k;set(svg,{viewBox:col?`0 0 ${W} ${2*(H+58)-18}`:`0 0 ${2*W+24} ${H+40}`});
+  [['实体 Transformer','Entity transformer'],['LeWorldModel','LeWorldModel']].forEach((n,i)=>{
+    const g=el('g',{transform:col?`translate(0 ${i*(H+58)})`:`translate(${i*(W+24)} 0)`},svg);
+    const name=el('text',{x:1,y:16,class:'c-name'},g),err=el('text',{x:W-1,y:16,'text-anchor':'end'},g),b=el('g',{transform:'translate(0 32)'},g);
+    let grid='';for(let v=3;v<=5;v++)grid+=`M${(v-x0)*100} 0V${H}`;for(let v=1;v<=3;v++)grid+=`M0 ${(y1-v)*100}H${W}`;el('path',{d:grid,class:'b-grid'},b);
+    const lay=(c,w)=>{const L=D.seg.map(()=>el('path',{class:c},b)),M=[0,1,2,3,4].map(()=>el('rect',{class:c,width:28,height:28,rx:6},b));return u=>{let o=5;D.seg.forEach((n,j)=>{L[j].setAttribute('d',smooth([...Array(n)].map((_,q)=>at(w,u,o+q))));o+=n});M.forEach((m,j)=>{const p=at(w,u,j);set(m,{x:(p[0]-14).toFixed(1),y:(p[1]-14).toFixed(1)})})}};
+    G.push({name,n,err,i,real:lay('d-real',0),pred:lay('d-pred',i+1)})})}
+  draw(now)};
+const draw=u=>{now=u;for(const g of G){g.name.textContent=t(...g.n);g.real(u);g.pred(u);const a=Math.floor(u),b=Math.min(NT-1,a+1),e=D.err[g.i][0],v=e[a]+(e[b]-e[a])*(u-a);g.err.textContent=t('动子误差 ','mover error ')+v.toFixed(1)+t(' 厘米',' cm')}};
+const pl=player({btn:$('#dreamPlay'),bar:$('#dreamT'),out:$('#dreamOut'),max:NT-1,secs:7.2,draw,label:v=>(v*.09).toFixed(2)+t(' 秒',' s')});
+new ResizeObserver(build).observe(svg);redraw.push(()=>draw(now));if(!calm)seen(svg,()=>pl.play(0));
+}
+
+/* ---- 毕设：训练曲线，对数坐标 ---- */
+{
+const L=DATA.loss,chart=(svg,panels)=>{const paint=()=>{
+  const w=svg.clientWidth;if(!w)return;const col=w<560&&panels.length>1,n=col?1:panels.length,gap=34,pw=(w-gap*(n-1))/n,h=n>1||col?220:260;
+  set(svg,{viewBox:`0 0 ${w} ${col?h*panels.length+22:h}`,height:col?h*panels.length+22:h});svg.replaceChildren();
+  panels.forEach((q,i)=>{const g=el('g',{transform:col?`translate(0 ${i*(h+22)})`:`translate(${i*(pw+gap)} 0)`},svg),l=q.l||34,[a,b]=q.y.map(Math.log10),X=v=>l+v/q.x*(pw-l-6),Y=v=>h-30-(Math.log10(v)-a)/(b-a)*(h-64);
+    const txt=(x,y,v,an='start',c='')=>{const e=el('text',{x,y,'text-anchor':an,class:c},g);e.textContent=v;return e};
+    for(const v of q.ticks){el('path',{d:`M${l} ${Y(v)}H${pw-6}`,class:'c-grid'},g);txt(l-8,Y(v)+4.5,v,'end')}
+    q.xt.forEach((v,j)=>txt(X(v),h-8,v?v.toLocaleString('en')+(j===q.xt.length-1?t(' 步',' steps'):''):'0',j===q.xt.length-1?'end':v?'middle':'start'));
+    txt(0,15,t(...q.name),'start','c-name');
+    for(const s of q.s){for(const d of s.d)el('path',{d:line(d.map((v,j)=>[X(s.at(j)),Y(v)])),class:s.c},g);if(s.say)txt(X(s.p[0]),Y(s.p[1]),t(...s.say),'end',s.c==='c-learn'?'c-pri':'c-name')}})};
+  new ResizeObserver(paint).observe(svg);redraw.push(paint)},k=j=>j?j*1000-500:100,r=j=>(j+1)*1000;
+chart($('#loss1'),[{name:['训练损失','Training loss'],x:30000,xt:[0,10000,20000,30000],y:[.13,4.2],ticks:[.2,.5,1,2,4],s:[{d:L.mc,at:k,c:'c-base',say:['输入：规划器的指令','input: planner command'],p:[29700,.68]},{d:L.ex,at:k,c:'c-learn',say:['输入：真正执行的动作','input: executed motion'],p:[29700,.24]}]}]);
+chart($('#loss2'),[{name:['LeWorldModel 训练损失','LeWorldModel training loss'],x:30000,xt:[0,15000,30000],y:[.08,8],ticks:[.1,.3,1,3],s:[{d:L.lw,at:k,c:'c-learn'}]},{name:['读出当前位置的损失','Loss of reading out positions'],l:52,x:10000,xt:[0,5000,10000],y:[.0002,.2],ticks:[.001,.01,.1],s:[{d:[L.lat],at:r,c:'c-learn',say:['从潜向量读','from the latent vector'],p:[9900,.022]},{d:[L.raw],at:r,c:'c-base',say:['直接读状态','from the raw state'],p:[9900,.0021]}]}]);
 }
 
 /* ---- Spot：一次真实仿真记录 ---- */
