@@ -135,6 +135,14 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px
 .b-goal rect{fill:none;stroke:var(--pri);stroke-width:1.5;stroke-dasharray:4 4}
 .b-goal text{fill:var(--pri);font-size:14px;font-weight:500;text-anchor:middle}
 .fig .sketch{max-width:540px;margin-inline:auto}.sketch text{font-size:16px}
+/* 人形机器人示意图 */
+.h-l,.h-f,.h-drop,.h-foot,.h-floor,.h-j,.h-eye{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.h-l,.h-j,.h-eye{stroke:color-mix(in srgb,var(--ink) 52%,var(--card))}
+.h-f{stroke:var(--card)}.h-j{stroke-width:6}.h-eye{stroke-width:3.4}
+.h-head{fill:var(--card);stroke:color-mix(in srgb,var(--ink) 52%,var(--card));stroke-width:1.3}
+.h-floor{stroke:var(--line);stroke-width:1.6}.h-foot{stroke:color-mix(in srgb,var(--pri) 45%,var(--card));stroke-width:5}
+.h-load,.h-com{fill:var(--pri)}.h-com.old{fill:var(--card);stroke:var(--dim);stroke-width:2}
+.h-drop{stroke:var(--pri);stroke-width:1.8;stroke-dasharray:4 5}.h-drop.old{stroke:var(--dim);stroke-width:1.5}
 .s-ref{stroke:var(--dim);stroke-width:3;stroke-dasharray:2 11}
 .s-way{stroke:var(--pri);stroke-width:6}
 .s-aim{stroke:var(--dim);stroke-width:3.4;stroke-dasharray:11 9}
@@ -145,6 +153,31 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px
 .s-dog path{fill:none;stroke:var(--card);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .s-gap path{stroke:var(--pri);stroke-width:3}
 #lab text{fill:var(--ink);font-size:30px;font-weight:500;paint-order:stroke;stroke:var(--card);stroke-width:9px;stroke-linejoin:round}
+
+/* 人形机器人跑步 */
+#runner{width:calc(100% + 44px);margin:-18px -22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.r-grid{fill:none;stroke:color-mix(in srgb,var(--line) 85%,transparent);stroke-width:1.3}
+#runner text{fill:var(--dim);font-size:15px}#runner .r-say{font-size:16px;font-weight:500}#runner .r-say.on{fill:var(--pri);font-weight:600}
+.trunk .h-l,.trunk .h-f{fill:var(--card)}
+.near .h-f{stroke:color-mix(in srgb,var(--pri) 34%,var(--card));fill:color-mix(in srgb,var(--pri) 34%,var(--card))}
+.far .h-f{stroke:var(--soft);fill:var(--soft)}.near .h-l:not([d$=Z]),.near .h-f:not([d$=Z]),.far .h-l:not([d$=Z]),.far .h-f:not([d$=Z]){fill:none}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+.stages label{position:relative;padding:7px 11px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.stages label:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.stages input{position:absolute;opacity:0}
+.stages span,.stages small{display:block;line-height:1.5}
+.stages span{color:var(--ink);font-size:14.5px;font-weight:500}.stages small{color:var(--dim);font-size:13px}
+.stages label:has(:checked){background:color-mix(in srgb,var(--pri) 10%,var(--card));border-color:color-mix(in srgb,var(--pri) 55%,var(--card))}
+.stages label:has(:focus-visible){outline:2px solid var(--pri);outline-offset:2px}
+#curve{height:auto;overflow:visible;touch-action:pan-y}
+#curve text{fill:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}#curve .c-name{fill:var(--text)}
+.c-grid,.c-goal,.c-lead,.c-run,.c-mean,.c-tip path{fill:none}
+.c-grid{stroke:color-mix(in srgb,var(--line) 75%,transparent)}.c-goal{stroke:var(--dim);stroke-dasharray:2 5}.c-lead{stroke:var(--dim)}
+.c-run{stroke:color-mix(in srgb,var(--pri) 42%,var(--card));stroke-width:1.4;stroke-linejoin:round}
+.c-mean{stroke:var(--pri);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.c-old{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.c-tip path{stroke:var(--dim);stroke-width:1}.c-tip circle{fill:var(--pri);stroke:var(--card);stroke-width:2}
+.c-tip rect{fill:var(--card);stroke:var(--line)}#curve .c-tip text{fill:var(--ink)}
 
 #map{display:block;width:100%;height:auto;margin:14px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .m-land{fill:color-mix(in srgb,var(--pri) 13%,var(--card))}.m-grid{fill:none;stroke:color-mix(in srgb,var(--line) 60%,transparent)}
@@ -173,10 +206,12 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px
   .card{padding:15px 18px 14px}a.card,.post{padding-inline-end:44px}.card>.go,.post>.go,.next>.go{inset-inline-end:16px}
   .post{grid-template-columns:minmax(0,1fr);padding-inline-start:18px}.post .sub{grid-column:1}
   .doc h1,.read h1{font-size:25px}
-  .fig{padding:14px 14px 14px}#lab{width:calc(100% + 28px);margin:-14px -14px 0}
+  .fig{padding:14px 14px 14px}#lab,#runner{width:calc(100% + 28px);margin:-14px -14px 0}#runner text,#runner .r-say{font-size:29px}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages label:last-child{grid-column:1/-1}
   .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pair{grid-template-columns:minmax(0,1fr);gap:10px 0}.shots{gap:8px}
   #map text{font-size:29px}#lab text{font-size:44px}
   .foot{margin-top:68px}
 }
+@media(max-width:350px){.top nav a{padding-inline:6px;font-size:15px}#lang{margin-inline-start:2px;padding-inline:7px;gap:4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

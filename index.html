@@ -51,7 +51,7 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
     <h2><span lang="zh">关于</span><span lang="en">About</span></h2>
     <div>
       <p><span lang="zh">自主系统方向的硕士生，做机器人的世界模型：让机器人在动手之前，先看见下一秒。</span><span lang="en">I am a master’s student in autonomy technologies. I work on world models for robots, so that a robot can see the next second before it moves.</span></p>
-      <p><span lang="zh">也做规划和控制，另一个主要项目是让四足机器人 Spot 躲开会动的障碍物。</span><span lang="en">I also do planning and control. My other main project is getting the quadruped Spot to avoid moving obstacles.</span></p>
+      <p><span lang="zh">也做规划和控制，另一个主要项目是让四足机器人 Spot 躲开会动的障碍物。人形机器人这边，我用强化学习教它学会了跑，最近刚开始让 G1 拿着重物深蹲。</span><span lang="en">I also do planning and control. My other main project is getting the quadruped Spot to avoid moving obstacles. On the humanoid side, I taught one to run with reinforcement learning, and I have just started getting a G1 to squat with a load.</span></p>
       <a class="btn more" href="#about"><span lang="zh">更多关于我</span><span lang="en">More about me</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     </div>
   </section>
@@ -69,6 +69,8 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
     <div class="cards">
       <a class="card" href="#thesis"><strong><span lang="zh">五个动子，四根线缆</span><span lang="en">Five movers, four cables</span></strong><span class="sub"><span lang="zh">训练世界模型，提前预测动子和线缆会怎么动，再决定怎么走。</span><span lang="en">A world model predicts how the movers and cables will move, so the planner can decide what to do next.</span></span><span class="when"><span lang="zh">硕士毕业设计，进行中</span><span lang="en">Master’s thesis, in progress</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <a class="card" href="#spot"><strong><span lang="zh">让 Spot 躲开会动的障碍物</span><span lang="en">Getting Spot to avoid moving obstacles</span></strong><span class="sub"><span lang="zh">用模型预测控制提前避让，动态障碍物从一个扩展到任意多个。</span><span lang="en">Model predictive control that steers clear early, extended from one moving obstacle to any number.</span></span><span class="when"><span lang="zh">三人团队，2026</span><span lang="en">Team of three, 2026</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="card" href="#run"><strong><span lang="zh">教人形机器人学会跑</span><span lang="en">Teaching a humanoid to run</span></strong><span class="sub"><span lang="zh">在仿真里做强化学习（PPO），从一秒就摔，练到 10 秒跑 50 多米。</span><span lang="en">Reinforcement learning (PPO) in simulation, from falling within a second to more than 50 metres in ten.</span></span><span class="when"><span lang="zh">自己的练习，2025 – 2026</span><span lang="en">Personal project, 2025 – 2026</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="card" href="#g1"><strong><span lang="zh">让 G1 拿着重物深蹲</span><span lang="en">A G1 humanoid squatting with a load</span></strong><span class="sub"><span lang="zh">让人形机器人拿着重物蹲下再站起来，看重量和控制延迟加到多少会站不稳。</span><span lang="en">A humanoid goes down and comes back up with a weight in its hands. How much weight and delay can it take?</span></span><span class="when"><span lang="zh">副项目，2026 年 12 月起，刚开始</span><span lang="en">Side project, since Dec 2026, just started</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <a class="card" href="#sfm"><strong><span lang="zh">从鱼眼视频到三维点云</span><span lang="en">From fisheye video to a 3D point cloud</span></strong><span class="sub"><span lang="zh">从标定、去畸变、特征匹配，一直做到稠密重建。</span><span lang="en">From calibration, undistortion and feature matching to dense reconstruction.</span></span><span class="when"><span lang="zh">五人团队，2024 – 2025</span><span lang="en">Team of five, 2024 – 2025</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <div class="card"><strong><span lang="zh">自动驾驶的局部轨迹规划与控制</span><span lang="en">Local trajectory planning and control for self-driving</span></strong><span class="when"><span lang="zh">本科毕业设计，2023</span><span lang="en">Bachelor’s thesis, 2023</span></span></div>
     </div>
@@ -149,6 +151,84 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
 
   <h2 id="spot-limits"><span lang="zh">边界</span><span lang="en">Limits</span></h2>
   <p><span lang="zh">上面是仿真，三个障碍物匀速移动，最快 0.15 米每秒。换一张地图，用录制的真实障碍物，17 次里有 4 次碰上：它会突然加速到约 1 米每秒，匀速预测就跟不上了。多障碍物的版本还没有上过真机。</span><span lang="en">This is a simulation with three obstacles at constant speed, 0.15&nbsp;m/s at most. On another map, with a recorded real obstacle, 4 of 17 runs ended in contact: the obstacle suddenly speeds up to about 1&nbsp;m/s, and a constant-velocity forecast falls behind. The multi-obstacle version has not run on the real robot yet.</span></p>
+  <a class="next" href="#run"><span class="when"><span lang="zh">下一个项目</span><span lang="en">Next project</span></span><strong><span lang="zh">教人形机器人学会跑</span><span lang="en">Teaching a humanoid to run</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</article>
+
+<!-- ============ 人形机器人跑步 ============ -->
+<article class="view page doc" id="run" data-nav="projects">
+  <div>
+  <a class="btn back" href="#home"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">返回首页</span><span lang="en">Home</span></a>
+  <h1><span lang="zh">教人形机器人学会跑</span><span lang="en">Teaching a humanoid to run</span></h1>
+  <p class="meta"><span lang="zh">自己的练习项目，2025 到 2026 年，全部在仿真里。用到 Python、PyTorch 和 MuJoCo。</span><span lang="en">A personal project, 2025 to 2026, all in simulation. Uses Python, PyTorch and MuJoCo.</span></p>
+
+  <h2 id="run-replay"><span lang="zh">从站不住到跑起来</span><span lang="en">From falling over to running</span></h2>
+  <figure class="fig">
+    <svg id="runner" viewBox="0 0 660 398" role="img" aria-labelledby="runCap"></svg>
+    <div class="stages" id="stages" role="radiogroup" aria-label="训练阶段 / Training stage"></div>
+    <div class="ctl"><button id="runPlay" type="button" class="play" aria-label="播放 / Play"></button><input id="runT" type="range" min="0" max="400" step="any" value="0" aria-label="时间 / Time"><output id="runOut" for="runT"></output></div>
+    <figcaption id="runCap"><span lang="zh">都是真实的仿真记录，每格 1 米。机器人是 JVRC，约 62 公斤，手臂固定。前四个是同一遍训练的四个阶段，各试 20 次，放跑得不远也不近的那一次；最后一个是练完以后，跑到一半叫它站住。</span><span lang="en">All replayed from real simulation records on a one-metre grid. The robot is the JVRC model, about 62&nbsp;kg, with its arms fixed. The first four are stages of one training run, each tried 20 times, showing the middle one. The last is the finished policy, told to stop halfway.</span></figcaption>
+  </figure>
+  <dl class="nums">
+    <div><dt><span lang="zh">10 秒跑出</span><span lang="en">covered in 10 s</span></dt><dd>52–53 <small><span lang="zh">米</span><span lang="en">m</span></small></dd></div>
+    <div><dt><span lang="zh">跑起来以后的速度</span><span lang="en">running speed</span></dt><dd>5.8 <small><span lang="zh">米/秒</span><span lang="en">m/s</span></small></dd></div>
+    <div><dt><span lang="zh">一直让它跑，摔倒</span><span lang="en">falls while told to run</span></dt><dd>0 <small><span lang="zh">/ 600 次</span><span lang="en">/ 600 tries</span></small></dd></div>
+    <div><dt><span lang="zh">笔记本上练一遍</span><span lang="en">one run on a laptop</span></dt><dd>52 <small><span lang="zh">分钟</span><span lang="en">min</span></small></dd></div>
+  </dl>
+
+  <h2 id="run-method"><span lang="zh">做法</span><span lang="en">Approach</span></h2>
+  <p><span lang="zh">每 25 毫秒，一个小的神经网络读一次身体的倾斜、两条腿 12 个关节的角度和速度，给出下一步的目标角度。跑得快、落脚有节奏、身体不歪，就加分；摔倒，这一次就结束。</span><span lang="en">Every 25&nbsp;ms a small neural network reads the tilt of the body and the angles and speeds of the 12 leg joints, and sets the next target angles. Running fast, a steady foot rhythm and an upright body all score points. A fall ends the try.</span></p>
+  <p><span lang="zh">训练用 PPO：让它带着一点随机反复试，把得分比预期高的动作变得更常出现，每次只改一小步。</span><span lang="en">Training uses PPO: it tries over and over with a little randomness, makes the actions that scored better than expected more likely, and changes only a little each time.</span></p>
+
+  <h2 id="run-why"><span lang="zh">前两次为什么没成</span><span lang="en">Why the first two attempts failed</span></h2>
+  <p><span lang="zh">2025 年 11 月和 2026 年 5 月各练过一遍，机器人都在一秒左右摔倒。对照原作者的训练记录才发现，练到同样的 160 万步时，那边的机器人也是不到半秒就摔。代码没有坏，是停得太早：那两次只有 160 万步和 80 万步，而它要练到三四百万步，才突然学会。</span><span lang="en">I trained it once in November 2025 and once in May 2026, and both times the robot fell after about a second. The original author’s training log gave it away: at the same 1.6 million steps, their robot also fell within half a second. Nothing was broken, I had just stopped too early. Those runs had 1.6 and 0.8 million steps, and it takes three to four million before it suddenly gets it.</span></p>
+  <figure class="fig">
+    <svg id="curve" role="img" aria-labelledby="curveCap"></svg>
+    <figcaption id="curveCap"><span lang="zh">训练中每隔 32 万步取出策略，让它跑 10 秒，试 20 次取平均。粗线是三遍训练的平均，细线是每一遍，空心点是前两次停下的地方。</span><span lang="en">Every 0.32 million steps the policy was taken out and given 20 tries of ten seconds each. The thick line is the average of three training runs, thin lines are the single runs, hollow dots mark where the first two attempts stopped.</span></figcaption>
+  </figure>
+  <p><span lang="zh">于是把步数加到 1280 万，换三个随机种子各练一遍。三遍都学会了，10 秒分别能跑 51.7、53.1 和 52.6 米。站稳以后它还在变快，从每秒 2 米左右到 5.8 米。跑起来以后，将近六成的时间两只脚都离地：是真的在跑，不是快走。</span><span lang="en">So I raised it to 12.8 million steps and trained with three different random seeds. All three learned it, covering 51.7, 53.1 and 52.6&nbsp;m in ten seconds. Once it stays up it keeps getting faster, from about 2 to 5.8&nbsp;m/s. At full pace both feet are off the ground almost 60% of the time, so this is running, not fast walking.</span></p>
+
+  <h2 id="run-mine"><span lang="zh">我做的部分</span><span lang="en">My part</span></h2>
+  <p><span lang="zh">代码来自开源项目 <a href="https://github.com/0artanis0/LearningHumanoidRunning">LearningHumanoidRunning</a>，它改自 <a href="https://github.com/rohanpsingh/LearningHumanoidWalking">LearningHumanoidWalking</a>，网络和奖励都是原来的。我在自己的 MacBook Air 上训练，加长训练，再换随机种子重复，看结果靠不靠得住。</span><span lang="en">The code is the open-source project <a href="https://github.com/0artanis0/LearningHumanoidRunning">LearningHumanoidRunning</a>, itself based on <a href="https://github.com/rohanpsingh/LearningHumanoidWalking">LearningHumanoidWalking</a>; the network and the rewards are theirs. I trained it on my own MacBook Air, made the runs long enough, and repeated them with new random seeds to see whether the result holds.</span></p>
+
+  <h2 id="run-limits"><span lang="zh">边界</span><span lang="en">Limits</span></h2>
+  <p><span lang="zh">它会跑，但不会停。训练环境偶尔会随机发出“站住”的指令。练完以后测了 600 次，75 次碰到这个指令，71 次在半秒内摔倒，另外 4 次是快结束时才发的；没碰到的 525 次，一次都没有摔。很可能是因为站住的时候，奖励仍然要它跑到每秒 6 米。</span><span lang="en">It can run, but it cannot stop. Now and then the training environment sends a random “stand still” command. In 600 tests of the finished policies it came up 75 times: 71 times the robot fell within half a second, and the other 4 commands came just before the end. The 525 tests without it had no falls at all. The likely reason is that even while it should stand still, the reward still asks for 6&nbsp;m/s.</span></p>
+  <p><span lang="zh">只在仿真里，没有上过真机。只控制两条腿，也不知道自己跑偏了多少：10 秒里会往旁边偏，中位数是 6 米。</span><span lang="en">All of this is simulation, not a real robot. It only controls the legs, and it cannot tell how far off course it is: in ten seconds it drifts sideways, by a median of 6&nbsp;m.</span></p>
+  <a class="next" href="#g1"><span class="when"><span lang="zh">下一个项目</span><span lang="en">Next project</span></span><strong><span lang="zh">让 G1 拿着重物深蹲</span><span lang="en">A G1 humanoid squatting with a load</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</article>
+
+<!-- ============ 人形机器人深蹲 ============ -->
+<article class="view page doc" id="g1" data-nav="projects">
+  <div>
+  <a class="btn back" href="#home"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">返回首页</span><span lang="en">Home</span></a>
+  <h1><span lang="zh">让 G1 拿着重物深蹲</span><span lang="en">A G1 humanoid squatting with a load</span></h1>
+  <p class="meta"><span lang="zh">副项目，FAU 的 FAPS 研究所，2026 年 12 月起，刚开始。</span><span lang="en">Side project at the FAPS institute, FAU, since December 2026, just started.</span></p>
+
+  <h2 id="g1-problem"><span lang="zh">问题</span><span lang="en">The problem</span></h2>
+  <p><span lang="zh">让人形机器人 Unitree G1 拿着重物蹲下，再稳稳站起来。重物在身体前面，重心会往前移，往前倒的余量就变小，手臂、腰和腿也要多出力。控制指令再晚一点，就更难站稳。</span><span lang="en">The Unitree G1 has to go down with a weight in its hands and come back up without falling. The weight sits in front of the body, so the centre of mass moves forward and there is less margin before it tips over. Arms, waist and legs have to work harder, and any delay in the commands makes it worse.</span></p>
+  <figure class="fig">
+    <svg class="sketch" viewBox="0 0 480 280" role="img" aria-labelledby="squatCap">
+      <path class="b-grid" d="M50 0V280M130 0V280M210 0V280M290 0V280M370 0V280M450 0V280M0 50H480M0 130H480M0 210H480"/>
+      <g transform="translate(-14 0)"><path class="h-floor" d="M110 261H400"/><path class="h-foot" d="M205 261H245"/>
+      <path class="h-l" stroke-width="10" d="M236 58L240 46"/><path class="h-f" stroke-width="7.4" d="M236 58L240 46"/><circle class="h-head" cx="242" cy="38" r="16"/><path class="h-eye" d="M250 34.5L255.5 36"/>
+      <path class="h-l" stroke-width="27" d="M182 159L225 78"/><path class="h-f" stroke-width="24.4" d="M182 159L225 78"/>
+      <path class="h-l" stroke-width="12" d="M210 252H239"/><path class="h-f" stroke-width="9.4" d="M210 252H239"/><path class="h-l" stroke-width="18" d="M216 243L247 179L181 161"/><path class="h-f" stroke-width="15.4" d="M216 243L247 179L181 161"/>
+      <path class="h-l" stroke-width="13" d="M226 80L264 104L312 107"/><path class="h-f" stroke-width="10.4" d="M226 80L264 104L312 107"/>
+      <path class="h-j" d="M181 161h.01M247 179h.01M226 80h.01M264 104h.01M216 243h.01"/>
+      <rect class="h-load" x="309" y="89" width="36" height="36" rx="6"/>
+      <path class="h-drop old" d="M218 160V260"/><path class="h-drop" d="M239 150V260"/><circle class="h-com old" cx="218" cy="154" r="6"/><circle class="h-com" cx="239" cy="144" r="6.5"/></g>
+    </svg>
+    <figcaption id="squatCap"><span lang="zh">示意图。空手时重心在空心点，拿着重物后移到实心点，离脚尖更近。</span><span lang="en">Schematic. With empty hands the centre of mass is at the hollow dot. With the weight it moves to the solid dot, closer to the toes.</span></figcaption>
+  </figure>
+
+  <h2 id="g1-plan"><span lang="zh">打算怎么做</span><span lang="en">The plan</span></h2>
+  <p><span lang="zh">先找一段深蹲的参考动作，改成拿着重物的版本，在仿真里检查重心和关节力矩。</span><span lang="en">First, find a reference squat, adapt it to the added weight, and check the centre of mass and joint torques in simulation.</span></p>
+  <p><span lang="zh">再训练一个控制策略来跟踪这段动作，起点是 <a href="https://arxiv.org/abs/2610.28480">SuperMimic</a>：先用仿真数据学一个世界模型，再让策略在这个模型里练。毕设用世界模型做规划，这里用它来训练策略。</span><span lang="en">Then train a policy to track that motion, starting from <a href="https://arxiv.org/abs/2610.28480">SuperMimic</a>: learn a world model from simulation data, then let the policy practise inside it. In my thesis the world model serves a planner; here it trains a policy.</span></p>
+  <p><span lang="zh">最后一点点加重、加控制延迟，看到哪里会站不稳。</span><span lang="en">Finally, add weight and control delay bit by bit to see where it loses balance.</span></p>
+
+  <h2 id="g1-status"><span lang="zh">进展</span><span lang="en">Status</span></h2>
+  <p><span lang="zh">刚开始，目前在读论文、定实验方案，还没有结果。先做仿真，再考虑真机。</span><span lang="en">Just started. I am reading papers and settling the experiment plan, so there are no results yet. Simulation comes first, the real robot later.</span></p>
   <a class="next" href="#sfm"><span class="when"><span lang="zh">下一个项目</span><span lang="en">Next project</span></span><strong><span lang="zh">从鱼眼视频到三维点云</span><span lang="en">From fisheye video to a 3D point cloud</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
 </article>
@@ -213,7 +293,7 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
 <div class="view page doc" id="about" data-nav="about">
   <div>
   <h1><span lang="zh">关于我</span><span lang="en">About me</span></h1>
-  <p><span lang="zh">我本科学机械，毕业设计做自动驾驶的局部轨迹规划与控制。到 FAU 读硕士以后，先做了三维重建，又做了 Spot 的动态避障，现在的毕业设计做世界模型。规划和控制是一直没有断的那条线。</span><span lang="en">I studied mechanical engineering and wrote my bachelor’s thesis on local trajectory planning and control for self-driving. As a master’s student at FAU I worked on 3D reconstruction, then on obstacle avoidance for Spot, and now on world models. Planning and control run through all of it.</span></p>
+  <p><span lang="zh">我本科学机械，毕业设计做自动驾驶的局部轨迹规划与控制。到 FAU 读硕士以后，先做了三维重建，又做了 Spot 的动态避障，现在的毕业设计做世界模型，课外在仿真里教人形机器人跑步，也刚开始了一个 G1 的副项目。规划和控制是一直没有断的那条线。</span><span lang="en">I studied mechanical engineering and wrote my bachelor’s thesis on local trajectory planning and control for self-driving. As a master’s student at FAU I worked on 3D reconstruction, then on obstacle avoidance for Spot, and now on world models. Outside class I taught a simulated humanoid to run, and I have just begun a side project with the G1. Planning and control run through all of it.</span></p>
   <p><span lang="zh">我想做的，是能在真实机器人上稳定跑起来的规划和控制，以及真正帮机器人做决定的世界模型。</span><span lang="en">What I want to build is planning and control that runs reliably on real robots, and world models that truly help a robot decide.</span></p>
   <h2 id="about-skills"><span lang="zh">工具和语言</span><span lang="en">Tools and languages</span></h2>
   <p><span lang="zh">项目里用到 Python、PyTorch、MuJoCo、C++、GRAMPC、Spot&nbsp;SDK 和 COLMAP。中文是母语，日常做研究用英语。</span><span lang="en">My projects use Python, PyTorch, MuJoCo, C++, GRAMPC, the Spot&nbsp;SDK and COLMAP. Chinese is my first language, and I work in English.</span></p>
