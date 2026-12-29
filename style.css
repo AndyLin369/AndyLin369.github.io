@@ -83,6 +83,7 @@ a.card:hover,.post:hover{color:inherit;border-color:color-mix(in srgb,var(--pri)
 .doc h2,.read h2{margin:42px 0 8px;font-size:20px;line-height:1.5}
 .meta{margin-bottom:0;color:var(--dim);font-size:14.5px;line-height:1.7}
 .read>.meta{margin-block-end:24px}
+.read>h2{margin-inline:auto}
 .note{color:var(--dim);font-size:14px;line-height:1.8}
 .toc{position:sticky;top:96px;align-self:start;margin-top:104px;font-size:14.5px}
 .toc b{display:block;padding:0 12px 8px;font-size:15px}
@@ -155,12 +156,9 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px
 #lab text{fill:var(--ink);font-size:30px;font-weight:500;paint-order:stroke;stroke:var(--card);stroke-width:9px;stroke-linejoin:round}
 
 /* 人形机器人跑步 */
-#runner{width:calc(100% + 44px);margin:-18px -22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.r-grid{fill:none;stroke:color-mix(in srgb,var(--line) 85%,transparent);stroke-width:1.3}
-#runner text{fill:var(--dim);font-size:15px}#runner .r-say{font-size:16px;font-weight:500}#runner .r-say.on{fill:var(--pri);font-weight:600}
-.trunk .h-l,.trunk .h-f{fill:var(--card)}
-.near .h-f{stroke:color-mix(in srgb,var(--pri) 34%,var(--card));fill:color-mix(in srgb,var(--pri) 34%,var(--card))}
-.far .h-f{stroke:var(--soft);fill:var(--soft)}.near .h-l:not([d$=Z]),.near .h-f:not([d$=Z]),.far .h-l:not([d$=Z]),.far .h-f:not([d$=Z]){fill:none}
+.film{position:relative;width:calc(100% + 44px);margin:-18px -22px 14px;overflow:hidden;border-radius:13px 13px 0 0;background:#2a4562}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;cursor:pointer}
+#runSay{position:absolute;top:14px;inset-inline-start:16px;padding:3px 11px;border-radius:8px;background:rgb(10 22 36/.62);color:#fff;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums;pointer-events:none}#runSay.on{background:#fff;color:#1b2f45}
 .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 6px}
 .stages label{position:relative;padding:7px 11px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background-color .2s,border-color .2s}
 .stages label:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
@@ -206,7 +204,7 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px
   .card{padding:15px 18px 14px}a.card,.post{padding-inline-end:44px}.card>.go,.post>.go,.next>.go{inset-inline-end:16px}
   .post{grid-template-columns:minmax(0,1fr);padding-inline-start:18px}.post .sub{grid-column:1}
   .doc h1,.read h1{font-size:25px}
-  .fig{padding:14px 14px 14px}#lab,#runner{width:calc(100% + 28px);margin:-14px -14px 0}#runner text,#runner .r-say{font-size:29px}
+  .fig{padding:14px 14px 14px}#lab{width:calc(100% + 28px);margin:-14px -14px 0}.film{width:calc(100% + 28px);margin:-14px -14px 12px}.film video{aspect-ratio:4/3}
   .stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages label:last-child{grid-column:1/-1}
   .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pair{grid-template-columns:minmax(0,1fr);gap:10px 0}.shots{gap:8px}

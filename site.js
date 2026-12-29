@@ -1,4 +1,4 @@
-/* 这个文件做三件事：按真实数据画图（Spot、跑步、地图），放照片，切换中英文。
+/* 这个文件做三件事：按真实数据画图（Spot、学习曲线、地图）、放跑步视频，放照片，切换中英文。
    页面之间的切换写在 index.html 最后。 */
 {
 const $=(s,r=document)=>r.querySelector(s),NS='http://www.w3.org/2000/svg';
@@ -51,40 +51,33 @@ const pl=player({btn:$('#labPlay'),bar:$('#labT'),out:$('#labOut'),max:N-1,secs:
 if(!calm)seen(svg,()=>pl.play(0));
 }
 
-/* ---- 人形机器人跑步：同一遍训练的四个阶段，再加一次“站住”，都是真实仿真记录 ---- */
+/* ---- 人形机器人跑步：MuJoCo 渲染的视频，同一遍训练的四个阶段，再加一次“站住” ---- */
 {
-const R=DATA.run,K=31,svg=$('#runner'),S=170,CX=322,GY=316;                       // 1 米 = 170 个单位，地面在 GY
-const ca=Math.cos(.4),sa=Math.sin(.4),cb=Math.cos(.17),sb=Math.sin(.17);          // 从右前方、略高的地方看
-const rot=([w,x,y,z],[a,b,c])=>{const p=2*(y*c-z*b),q=2*(z*a-x*c),r=2*(x*b-y*a);return[a+w*p+y*r-z*q,b+w*q+z*p-x*r,c+w*r+x*q-y*p]};
-let A,N,cam,now=3;
-const open=i=>{now=i;A=i16(R.clips[i].b64);N=A.length/K;cam=[];                   // 镜头跟着骨盆走，前后各平均 0.3 秒
-  for(let k=0;k<N;k++){let x=0,y=0,n=0;for(let j=Math.max(0,k-12);j<=Math.min(N-1,k+12);j++){x+=A[j*K];y+=A[j*K+1];n++}cam.push([x/n/500,y/n/500])}};
-const grid=el('path',{class:'r-grid'},svg),tag=[0,1,2].map(()=>el('text',{'text-anchor':'middle'},svg)),say=el('text',{x:96,y:44,class:'r-say'},svg);
-const part=(c,w,z='')=>{const g=el('g',{class:c},svg),o=el('path',{class:'h-l','stroke-width':w},g),f=el('path',{class:'h-f','stroke-width':w-2.6},g);return q=>{const d=line(q)+z;o.setAttribute('d',d);f.setAttribute('d',d)}};
-const arm2=part('far',12),leg2=part('far',19),foot2=part('far',9,'Z'),neck=part('',11),trunk=part('trunk',17,'Z'),
-  head=el('circle',{r:19,class:'h-head'},svg),eye=el('path',{class:'h-eye'},svg),
-  leg1=part('near',19),foot1=part('near',9,'Z'),arm1=part('near',12);
-const draw=u=>{
-  const k=Math.min(N-2,Math.floor(u)),f=u-k,o=k*K,g=i=>A[o+i]+(A[o+K+i]-A[o+i])*f,mix=i=>cam[k][i]+(cam[k+1][i]-cam[k][i])*f,X=mix(0),Y=mix(1);
-  const sc=(x,y,z)=>[CX+((x-X)*ca+(y-Y)*sa)*S,GY-(z*cb+((y-Y)*ca-(x-X)*sa)*sb)*S];
-  let d='';for(let i=Math.ceil(X-3.6);i<=X+3.6;i++)d+=line([sc(i,Y-1.3,0),sc(i,Y+2.6,0)]);
-  for(let j=Math.ceil(Y-1.3);j<=Y+2.6;j++)d+=line([sc(X-3.6,j,0),sc(X+3.6,j,0)]);
-  grid.setAttribute('d',d);
-  tag.forEach((e,i)=>{const m=(Math.floor(X/2)+i)*2,p=sc(m,Y-1.3,0);set(e,{x:p[0],y:p[1]+24});e.textContent=m+t(' 米',' m');e.style.display=m<0||p[0]<40||p[0]>600||p[1]>366?'none':''});
-  const c=R.clips[now].cmd,h1=c&&u*.025>=c;say.textContent=c?h1?t('指令：站住','told to stop'):t('指令：跑','told to run'):'';say.classList.toggle('on',!!h1);
-  const p=[g(0)/500,g(1)/500,g(2)/500],q0=[3,4,5,6].map(g),n=Math.hypot(...q0),q=q0.map(v=>v/n);
-  const body=v=>{const r=rot(q,v);return sc(p[0]+r[0],p[1]+r[1],p[2]+r[2])},B=R.body.map(body);          // 0 颈 1 头 2-5 右肩肘腕髋 6-9 左肩肘腕髋
-  const L=i=>sc(p[0]+g(7+i*3)/1000,p[1]+g(8+i*3)/1000,p[2]+g(9+i*3)/1000);                                // 0-3 右膝踝跟尖 4-7 左膝踝跟尖
-  arm2([B[6],B[7],B[8]]);leg2([B[9],L(4),L(5)]);foot2([L(5),L(6),L(7)]);
-  trunk([B[2],B[6],B[9],B[5]]);neck([[(B[2][0]+B[6][0])/2,(B[2][1]+B[6][1])/2],B[1]]);
-  const h=R.body[1];set(head,{cx:B[1][0],cy:B[1][1]});eye.setAttribute('d',line([body([h[0]+.1,h[1]-.03,h[2]+.02]),body([h[0]+.1,h[1]+.045,h[2]+.02])]));
-  leg1([B[5],L(0),L(1)]);foot1([L(1),L(2),L(3)]);arm1([B[2],B[3],B[4]])};
-open(now);
-const pl=player({btn:$('#runPlay'),bar:$('#runT'),out:$('#runOut'),max:N-1,secs:(N-1)*.025,draw,label:v=>(v*.025).toFixed(1)+t(' 秒',' s')});
-const pick=()=>{$('#stages').innerHTML=R.clips.map((c,i)=>`<label><input type="radio" name="stage" value="${i}"${i===now?' checked':''}><span>${c.cmd?t('叫它站住','Told to stop'):t(Math.round(c.steps*100)+' 万步',c.steps.toFixed(1)+'M steps')}</span><small>${c.fell?t((c.fell-(c.cmd||0)).toFixed(1)+' 秒后摔倒','falls in '+(c.fell-(c.cmd||0)).toFixed(1)+' s'):t(`10 秒跑 ${Math.round(c.dist)} 米`,Math.round(c.dist)+' m in 10 s')}</small></label>`).join('')};
-pick();redraw.push(pick);
-$('#stages').addEventListener('change',e=>{open(+e.target.value);pl.len(N-1,(N-1)*.025);calm?(pl.v=N-1):pl.play(0)});
-if(calm)pl.v=206;else seen(svg,()=>pl.play(0));
+const C=DATA.run.clips,vid=$('#runner'),bar=$('#runT'),out=$('#runOut'),btn=$('#runPlay'),say=$('#runSay'),url=(i,x)=>`assets/run/${C[i].id}.${x}`;
+let now=3,goal=null,raf=0,blob='';                                                // goal：拖动后还没跳到的时间
+const paint=()=>{
+  const c=C[now],s=Math.min(goal??vid.currentTime,c.secs),l=s.toFixed(1)+t(' 秒',' s'),stop=c.cmd&&s>=c.cmd;
+  bar.value=s;bar.setAttribute('aria-valuetext',l);out.textContent=l;
+  say.textContent=c.cmd?stop?t('指令：站住','told to stop'):t('指令：跑','told to run'):Math.max(0,Math.round(c.x[Math.min(c.x.length-1,Math.round(s*10))]))+t(' 米',' m');say.classList.toggle('on',!!stop)};
+const tick=()=>{paint();if(!vid.paused)raf=requestAnimationFrame(tick)};
+const play=()=>vid.play().catch(()=>{});                                          // 浏览器不让自动播放时，就停在第一帧
+const seek=v=>{goal=v;paint();if(vid.readyState&&!vid.seeking)vid.currentTime=v};
+const open=i=>{now=i;goal=null;vid.poster=url(i,'webp');vid.preload='auto';vid.src=url(i,'mp4');bar.max=C[i].secs;paint()};
+const whole=async()=>{const i=now,b=await(await fetch(url(i,'mp4'))).blob();if(i!==now)return;URL.revokeObjectURL(blob);vid.src=blob=URL.createObjectURL(b)};   // 服务器不支持从中间读时，整段下载再跳
+vid.addEventListener('loadedmetadata',()=>{if(goal!=null)vid.currentTime=goal});
+vid.addEventListener('seeked',()=>{
+  if(goal==null)return paint();
+  if(Math.abs(vid.currentTime-goal)<.05){goal=null;return paint()}
+  const r=vid.seekable;if(r.length&&r.end(r.length-1)>=goal-.05)vid.currentTime=goal;else if(!vid.src.startsWith('blob:'))whole().catch(()=>{goal=null;paint()});else{goal=null;paint()}});
+vid.addEventListener('play',()=>{btn.classList.add('on');cancelAnimationFrame(raf);tick()});
+for(const e of['pause','ended'])vid.addEventListener(e,()=>{btn.classList.remove('on');paint()});
+const flip=()=>vid.paused?play():vid.pause();btn.addEventListener('click',flip);vid.addEventListener('click',flip);
+bar.addEventListener('input',()=>{const v=+bar.value;vid.pause();seek(v)});
+const pick=()=>{$('#stages').innerHTML=C.map((c,i)=>`<label><input type="radio" name="stage" value="${i}"${i===now?' checked':''}><span>${c.cmd?t('叫它站住','Told to stop'):t(Math.round(c.steps*100)+' 万步',c.steps.toFixed(1)+'M steps')}</span><small>${c.fell?t((c.fell-(c.cmd||0)).toFixed(1)+' 秒后摔倒','falls in '+(c.fell-(c.cmd||0)).toFixed(1)+' s'):t(`10 秒跑 ${Math.round(c.dist)} 米`,Math.round(c.dist)+' m in 10 s')}</small></label>`).join('')};
+pick();redraw.push(pick,paint);
+$('#stages').addEventListener('change',e=>{open(+e.target.value);calm?seek(C[now].secs):play()});
+const enter=()=>{if(!vid.src){open(now);if(calm)seek(5.15);else seen(vid,play)}};   // 打开这一页才下载
+if($('#run').classList.contains('on'))enter();addEventListener('view',e=>e.detail==='run'?enter():vid.pause());
 }
 
 /* ---- 跑步的学习曲线 ---- */
