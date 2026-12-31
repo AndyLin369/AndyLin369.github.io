@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://andylin369.github.io/">
 <meta property="og:image" content="https://andylin369.github.io/assets/avatar.jpg">
 <link rel="icon" href="assets/avatar.jpg">
-<link rel="stylesheet" href="style.css?v=be91b677">
+<link rel="stylesheet" href="style.css?v=8953711d">
 <script>
 // 浏览器语言里有中文就显示中文，否则显示英文；手动切换过就记住
 {let l;try{l=localStorage.lang}catch(e){}
@@ -50,7 +50,7 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
   <section class="sec">
     <h2><span lang="zh">关于</span><span lang="en">About</span></h2>
     <div>
-      <p><span lang="zh">我在 FAU 读自主系统（Autonomy Technologies）硕士，毕业设计做机器人的世界模型。</span><span lang="en">I am doing a master’s in Autonomy Technologies at FAU. My thesis is about world models for robots.</span></p>
+      <p><span lang="zh">我从初中第一次看到《钢铁侠》起就想做机器人。现在在 FAU 读自主系统（Autonomy Technologies）硕士，毕业设计做机器人的世界模型。</span><span lang="en">I have wanted to build robots since I first saw Iron Man in middle school. Now I am doing a master’s in Autonomy Technologies at FAU, and my thesis is about world models for robots.</span></p>
       <p><span lang="zh">之前和同学一起做过 Spot 的动态避障，自己在仿真里用强化学习训练过人形机器人跑步。最近刚开始一个小项目，用 SuperMimic 训练宇树（Unitree）G1 人形机器人负重深蹲。</span><span lang="en">Before that I worked with two classmates on obstacle avoidance for Spot, and trained a simulated humanoid to run with reinforcement learning. I have just started a small project: training a Unitree G1 humanoid with SuperMimic to squat with a load.</span></p>
       <a class="btn more" href="#about"><span lang="zh">更多关于我</span><span lang="en">More about me</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     </div>
@@ -79,6 +79,7 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
   <section class="sec">
     <h2><span lang="zh">博客</span><span lang="en">Blog</span></h2>
     <div class="cards posts">
+      <a class="post" href="#blog-2027"><time datetime="2027-01-01"><span lang="zh">2027 年 1 月</span><span lang="en">Jan 2027</span></time><strong><span lang="zh">看到自己，看到世界</span><span lang="en">Seeing myself, seeing the world</span></strong><span class="sub"><span lang="zh">2027 年第一天的一些想法。</span><span lang="en">Some thoughts on the first day of 2027.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <a class="post" href="#blog-pi"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">有了大模型，还要学 VLA 吗</span><span lang="en">Is VLA still worth learning?</span></strong><span class="sub"><span lang="zh">顺便列一下 π 系列的学习计划。</span><span lang="en">With my reading plan for the π series.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <a class="post" href="#blog-doubt"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">Spot 仿真里的一个时序错误</span><span lang="en">A timing bug in our Spot simulation</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <a class="post" href="#blog-count"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">求解器失败的那几次也要算进去</span><span lang="en">Counting the runs where the solver failed</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
@@ -531,6 +532,7 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
 <div class="view page read" id="blog" data-nav="blog">
   <h1><span lang="zh">博客</span><span lang="en">Blog</span></h1>
   <div class="cards posts">
+    <a class="post" href="#blog-2027"><time datetime="2027-01-01"><span lang="zh">2027 年 1 月</span><span lang="en">Jan 2027</span></time><strong><span lang="zh">看到自己，看到世界</span><span lang="en">Seeing myself, seeing the world</span></strong><span class="sub"><span lang="zh">2027 年第一天的一些想法。</span><span lang="en">Some thoughts on the first day of 2027.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     <a class="post" href="#blog-pi"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">有了大模型，还要学 VLA 吗</span><span lang="en">Is VLA still worth learning?</span></strong><span class="sub"><span lang="zh">顺便列一下 π 系列的学习计划。</span><span lang="en">With my reading plan for the π series.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     <a class="post" href="#blog-doubt"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">Spot 仿真里的一个时序错误</span><span lang="en">A timing bug in our Spot simulation</span></strong><span class="sub"><span lang="zh">控制器提前读到了下一帧的测量。</span><span lang="en">The controller read the next measurement too early.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     <a class="post" href="#blog-count"><time datetime="2026-12"><span lang="zh">2026 年 12 月</span><span lang="en">Dec 2026</span></time><strong><span lang="zh">求解器失败的那几次也要算进去</span><span lang="en">Counting the runs where the solver failed</span></strong><span class="sub"><span lang="zh">17 次里有 4 次碰到障碍物。</span><span lang="en">4 of 17 runs hit the obstacle.</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
@@ -539,6 +541,28 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
 </div>
 
 <!-- 写新文章：复制下面任意一个 <article>，改 id、日期和内容，再到上面的列表和首页各加一行 -->
+<article class="view page read" id="blog-2027" data-nav="blog">
+  <a class="btn back" href="#blog"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">全部文章</span><span lang="en">All posts</span></a>
+  <h1><span lang="zh">看到自己，看到世界</span><span lang="en">Seeing myself, seeing the world</span></h1>
+  <p class="meta"><span lang="zh">2027 年 1 月 1 日</span><span lang="en">1 January 2027</span></p>
+  <p><span lang="zh">我的机器人梦想是从初中开始的。第一次看到《钢铁侠》，就有了这个初心。</span><span lang="en">My dream of building robots goes back to middle school, to the first time I saw Iron Man.</span></p>
+  <p><span lang="zh">有几件事现在想起来还觉得骄傲。一个人出国，从冒出这个想法，到自己找信息，自己学语言，自己投申请、选学校。在展会上谈成一笔笔订单。毕业设计和学校的项目，也是自己找来的。还有生活里，在路边帮到过一个个普通人。</span><span lang="en">There are a few things I am still proud of. Going abroad alone: from the first idea to finding the information, learning the language, sending the applications and choosing a university, all by myself. Closing one order after another at trade fairs. Finding my thesis and my university project on my own. And helping ordinary people I met by the roadside.</span></p>
+  <p><span lang="zh">我一直有个当老大的梦想，但又觉得自己是个天生的二把手。我可以是一个非常好的二把手，非常多的细节和琐事我都擅长。生活和思考，也都是我的一部分。</span><span lang="en">I have always dreamed of being the boss, and yet I think I am a born second-in-command. I can be a very good one, because I am good at all the details and small jobs. Everyday life and thinking are both part of me too.</span></p>
+  <p><span lang="zh">十年以后，我希望自己做出了真正有人用的机器人，能把技术和市场连起来，把产品推出去。也希望收入足够高，能自由选择在哪里生活。也许会带一个团队。不一定是创业，因为感觉失败的可能性非常大。</span><span lang="en">Ten years from now I hope to have built robots that people really use, and to connect technology with the market and bring products out. I also hope to earn enough to choose freely where I live. Maybe I will lead a team. It does not have to be my own company, because the chance of failing feels very high.</span></p>
+  <p><span lang="zh">我也不知道以后到底会做什么。我常常会迷茫，感觉自己是一只有远大梦想的飞蛾，经常遭遇挫折，又再次爬起来。</span><span lang="en">I do not know what I will end up doing. I often feel lost. I feel like a moth with a big dream, one that keeps getting knocked down and gets up again.</span></p>
+  <p><span lang="zh">我希望自己有价值，在世界上，在社会上，有自己独一份的价值。看到自己，看到世界，我就是这个世界的孤本。</span><span lang="en">I want to be of value, in the world and in society, in a way that is only mine. Seeing myself, seeing the world: I am the only copy of me there is.</span></p>
+  <p><span lang="zh">希望别人说起我，会说这个人好奇，一直在学新东西；靠谱，说到做到；真诚，不懂就说不懂；敢闯，自己去找机会。也希望自己是一个有个人纵深的人。</span><span lang="en">I hope people will say that I am curious and always learning, that I am reliable and do what I say, that I am honest and admit what I do not know, and that I go out and find my own chances. And I hope to be a person with some depth.</span></p>
+  <h2><span lang="zh">2027 年</span><span lang="en">2027</span></h2>
+  <p><span lang="zh">接下来一年，最想建设自己的是这三件事：</span><span lang="en">These are the three things I most want to build up in myself this year:</span></p>
+  <ul>
+    <li><span lang="zh">写代码和动手的能力</span><span lang="en">Coding and hands-on skills</span></li>
+    <li><span lang="zh">把一件事做完，做到真机上</span><span lang="en">Finishing one thing, all the way to a real robot</span></li>
+    <li><span lang="zh">去到一个理想的职位，实现自己的价值</span><span lang="en">Getting to a job I really want, where I can be of value</span></li>
+  </ul>
+  <p><span lang="zh">最后，希望自己不要停止思考，不要“脑死亡”。</span><span lang="en">And I hope I never stop thinking and never go “brain-dead”.</span></p>
+  <a class="next" href="#blog-pi"><span class="when"><span lang="zh">下一篇</span><span lang="en">Next post</span></span><strong><span lang="zh">有了大模型，还要学 VLA 吗</span><span lang="en">Is VLA still worth learning?</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</article>
+
 <article class="view page read" id="blog-pi" data-nav="blog">
   <a class="btn back" href="#blog"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span lang="zh">全部文章</span><span lang="en">All posts</span></a>
   <h1><span lang="zh">有了大模型，还要学 VLA 吗</span><span lang="en">Is VLA still worth learning?</span></h1>
@@ -589,19 +613,52 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
   <p><span lang="zh">它预测 0.9 秒后的线缆，误差是 15.2 厘米，和另外两种学习模型差不多。拿它去选动作，选错的代价却是几个学习模型里最高的。</span><span lang="en">Its cable error after 0.9 seconds was 15.2&nbsp;cm, about the same as the two other learned models. But when it was used to choose actions, its regret was the highest of the learned models.</span></p>
   <p><span lang="zh">给模型加上动作输入以后，还有一个问题：误差变小，可能是表征变好了，也可能只是因为它知道了动作。这个要做对照实验才分得清。</span><span lang="en">Giving the model the action as an input raises another question. A smaller error may mean a better representation, or just that the model now knows the action. Telling the two apart needs a control experiment.</span></p>
   <p><span lang="zh">这只是我这个小模型在一个任务上的结果，不能说明潜空间这条路不行。</span><span lang="en">This is one small model on one task, so it does not show that latent models in general are the wrong way to go.</span></p>
-  <a class="next" href="#blog-pi"><span class="when"><span lang="zh">下一篇</span><span lang="en">Next post</span></span><strong><span lang="zh">有了大模型，还要学 VLA 吗</span><span lang="en">Is VLA still worth learning?</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="next" href="#blog-2027"><span class="when"><span lang="zh">下一篇</span><span lang="en">Next post</span></span><strong><span lang="zh">看到自己，看到世界</span><span lang="en">Seeing myself, seeing the world</span></strong><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 </article>
 
 <!-- ============ 关于 ============ -->
 <div class="view page doc" id="about" data-nav="about">
   <div>
   <h1><span lang="zh">关于我</span><span lang="en">About me</span></h1>
-  <p><span lang="zh">我本科学机械，毕业设计做的是自动驾驶的局部轨迹规划与控制。来 FAU 读硕士以后，做过三维重建和 Spot 的动态避障，现在的毕业设计做世界模型。课外自己在仿真里训练过人形机器人跑步，最近刚开始用宇树 G1 做负重深蹲。</span><span lang="en">I studied mechanical engineering, and my bachelor’s thesis was on local trajectory planning and control for self-driving. In my master’s at FAU I have worked on 3D reconstruction and on obstacle avoidance for Spot, and my thesis is about world models. In my own time I trained a simulated humanoid to run, and I have just started a project on the Unitree G1 squatting with a load.</span></p>
-  <p><span lang="zh">以后想继续做机器人的规划控制和世界模型，希望做出来的东西能在真机上稳定地跑。</span><span lang="en">I would like to keep working on planning, control and world models for robots, and to build things that run reliably on real hardware.</span></p>
-  <h2 id="about-skills"><span lang="zh">工具和语言</span><span lang="en">Tools and languages</span></h2>
-  <p><span lang="zh">项目里用到 Python、PyTorch、MuJoCo、C++、GRAMPC、Spot&nbsp;SDK 和 COLMAP。中文是母语，日常做研究用英语。</span><span lang="en">My projects use Python, PyTorch, MuJoCo, C++, GRAMPC, the Spot&nbsp;SDK and COLMAP. Chinese is my first language, and I work in English.</span></p>
+  <p><span lang="zh">我本科学机械，现在在德国 FAU 读自主系统硕士，毕业设计做机器人的世界模型。这一页写我怎么走到这里，会什么，想成为什么样的人，以后想做什么。</span><span lang="en">I studied mechanical engineering and am now doing a master’s in Autonomy Technologies at FAU in Germany, with a thesis on world models for robots. This page is about how I got here, what I can do, who I want to be and what I want to do.</span></p>
+  <h2 id="about-way"><span lang="zh">怎么走到这里</span><span lang="en">How I got here</span></h2>
+  <dl class="facts">
+    <div><dt><span lang="zh">初中</span><span lang="en">Middle school</span></dt><dd><span lang="zh">第一次看到《钢铁侠》，有了做机器人的想法。</span><span lang="en">I saw Iron Man for the first time and wanted to build robots.</span></dd></div>
+    <div><dt><span lang="zh">2019 – 2023</span><span lang="en">2019 – 2023</span></dt><dd><span lang="zh">在沈阳航空航天大学学机械，毕业设计做自动驾驶的局部轨迹规划与控制。</span><span lang="en">Mechanical engineering at Shenyang Aerospace University, with a bachelor’s thesis on local trajectory planning and control for self-driving.</span></dd></div>
+    <div><dt><span lang="zh">出国</span><span lang="en">Going abroad</span></dt><dd><span lang="zh">从有这个想法开始，自己找信息、学语言、投申请、选学校，然后一个人来了德国。</span><span lang="en">I found the information, learned the language, wrote the applications and chose the university myself, then moved to Germany on my own.</span></dd></div>
+    <div><dt><span lang="zh">2024 – 2025</span><span lang="en">2024 – 2025</span></dt><dd><span lang="zh">在 FAU 和四个同学一起做<a href="#sfm">鱼眼视频三维重建</a>。</span><span lang="en">At FAU, <a href="#sfm">3D reconstruction from fisheye video</a> with four classmates.</span></dd></div>
+    <div><dt><span lang="zh">2025 – 2026</span><span lang="en">2025 – 2026</span></dt><dd><span lang="zh">自己在 MuJoCo 里训练<a href="#run">人形机器人跑步</a>。</span><span lang="en">In my own time, training a <a href="#run">humanoid to run</a> in MuJoCo.</span></dd></div>
+    <div><dt><span lang="zh">2026</span><span lang="en">2026</span></dt><dd><span lang="zh">三个人一起做 <a href="#spot">Spot 动态避障</a>。同一年开始做毕业设计，题目是<a href="#thesis">世界模型</a>。学校的项目和毕业设计都是我自己去找来的。</span><span lang="en"><a href="#spot">Obstacle avoidance for Spot</a> in a team of three. In the same year I started my thesis on a <a href="#thesis">world model</a>. I went and found both the project and the thesis myself.</span></dd></div>
+    <div><dt><span lang="zh">现在</span><span lang="en">Now</span></dt><dd><span lang="zh">毕业设计还在做，12 月又开始了<a href="#g1">宇树 G1 负重深蹲</a>。</span><span lang="en">The thesis is still running, and in December I started on the <a href="#g1">Unitree G1 squatting with a load</a>.</span></dd></div>
+  </dl>
+  <h2 id="about-skills"><span lang="zh">会什么</span><span lang="en">What I can do</span></h2>
+  <dl class="facts">
+    <div><dt><span lang="zh">规划和控制</span><span lang="en">Planning and control</span></dt><dd><span lang="zh">模型预测控制（MPC）、障碍物跟踪和预测。用 Python、C++、GRAMPC 和 Spot&nbsp;SDK，做的是 <a href="#spot">Spot 避障</a>。</span><span lang="en">Model predictive control (MPC), tracking and predicting obstacles. Python, C++, GRAMPC and the Spot&nbsp;SDK, used for <a href="#spot">Spot</a>.</span></dd></div>
+    <div><dt><span lang="zh">世界模型</span><span lang="en">World models</span></dt><dd><span lang="zh">在仿真里采数据，训练模型，再接进规划器里比较。用 PyTorch 和 MuJoCo，做的是<a href="#thesis">毕业设计</a>。</span><span lang="en">Collecting data in simulation, training models and testing them inside a planner. PyTorch and MuJoCo, used in my <a href="#thesis">thesis</a>.</span></dd></div>
+    <div><dt><span lang="zh">强化学习</span><span lang="en">Reinforcement learning</span></dt><dd><span lang="zh">用 PPO 训练<a href="#run">人形机器人跑步</a>。</span><span lang="en">Training a <a href="#run">humanoid to run</a> with PPO.</span></dd></div>
+    <div><dt><span lang="zh">视觉</span><span lang="en">Vision</span></dt><dd><span lang="zh">相机标定、特征匹配和稠密重建，用 COLMAP，做的是<a href="#sfm">三维重建</a>。</span><span lang="en">Camera calibration, feature matching and dense reconstruction with COLMAP, used for <a href="#sfm">3D reconstruction</a>.</span></dd></div>
+    <div><dt><span lang="zh">语言</span><span lang="en">Languages</span></dt><dd><span lang="zh">中文是母语，日常做研究用英语。</span><span lang="en">Chinese is my first language, and I work in English.</span></dd></div>
+  </dl>
   <h2 id="about-fairs"><span lang="zh">展会和兼职</span><span lang="en">Trade fairs and side jobs</span></h2>
-  <p><span lang="zh">做过十几个展会的中英翻译，有 Intersolar、纽伦堡发明展（iENA）、嵌入式展（embedded world）、功率半导体展（PCIM）、汉诺威工业展（Hannover Messe）和自动化展等。也做过展台搭建和地陪。</span><span lang="en">I have interpreted between Chinese and English at more than ten trade fairs, including Intersolar, iENA in Nuremberg, embedded world, PCIM, Hannover Messe and automation fairs. I have also helped build exhibition stands and worked as a local guide.</span></p>
+  <p><span lang="zh">做过十几个展会的中英翻译，有 Intersolar、纽伦堡发明展（iENA）、嵌入式展（embedded world）、功率半导体展（PCIM）、汉诺威工业展（Hannover Messe）和自动化展等，也在展会上谈成过一笔笔订单。还做过展台搭建和地陪。</span><span lang="en">I have interpreted between Chinese and English at more than ten trade fairs, including Intersolar, iENA in Nuremberg, embedded world, PCIM, Hannover Messe and automation fairs, and closed orders there too. I have also helped build exhibition stands and worked as a local guide.</span></p>
+  <h2 id="about-who"><span lang="zh">想成为什么样的人</span><span lang="en">Who I want to be</span></h2>
+  <p><span lang="zh">希望别人说起我的时候，会想到这几点：</span><span lang="en">What I hope people will say about me:</span></p>
+  <dl class="facts">
+    <div><dt><span lang="zh">好奇</span><span lang="en">Curious</span></dt><dd><span lang="zh">一直在学新东西，从机械到自动驾驶，再到强化学习和世界模型。</span><span lang="en">I keep learning new things: from mechanical engineering to self-driving, then reinforcement learning and world models.</span></dd></div>
+    <div><dt><span lang="zh">靠谱</span><span lang="en">Reliable</span></dt><dd><span lang="zh">说到做到。很多琐碎的细节，我也擅长处理。</span><span lang="en">I do what I say. I am good at the many small things that have to be taken care of.</span></dd></div>
+    <div><dt><span lang="zh">真诚</span><span lang="en">Honest</span></dt><dd><span lang="zh">不懂就说不懂，没做好的也写出来。比如 <a href="#blog-count">Spot 测 17 次碰了 4 次</a>，<a href="#run">人形机器人</a>到现在还不会停。</span><span lang="en">I say so when I do not know something, and I write down what did not work: <a href="#blog-count">4 of 17 Spot runs hit the obstacle</a>, and <a href="#run">the humanoid</a> still cannot stop.</span></dd></div>
+    <div><dt><span lang="zh">敢闯</span><span lang="en">Willing to try</span></dt><dd><span lang="zh">自己去找机会。出国、学校的项目和毕业设计都是这样来的。</span><span lang="en">I go and look for opportunities. That is how I came to Germany and found my project and my thesis.</span></dd></div>
+    <div><dt><span lang="zh">有纵深</span><span lang="en">More than one side</span></dt><dd><span lang="zh">技术以外，也跑展会、旅行、拍照，自己想一些事情。</span><span lang="en">Besides engineering there are trade fairs, travelling, photography and time to think.</span></dd></div>
+  </dl>
+  <h2 id="about-want"><span lang="zh">以后想做什么</span><span lang="en">What I want to do</span></h2>
+  <p><span lang="zh">十年以后，我希望自己做出了真正有人用的机器人，能把技术和市场连起来，把产品推出去。可能是带一个团队，也可能是做一个很好的二把手。</span><span lang="en">Ten years from now I hope to have built robots that people really use, and to connect technology with the market and bring products out. I may be leading a team, or I may be a very good second-in-command.</span></p>
+  <p><span lang="zh">想得更多的部分写在 2027 年第一天的<a href="#blog-2027">博客</a>里。</span><span lang="en">I wrote down more of this in a <a href="#blog-2027">post</a> on the first day of 2027.</span></p>
+  <h2 id="about-build"><span lang="zh">2027 年想做到的</span><span lang="en">What I am working on in 2027</span></h2>
+  <dl class="facts">
+    <div><dt><span lang="zh">写代码和动手</span><span lang="en">Coding and hands-on work</span></dt><dd><span lang="zh">空余时间按 <a href="#blog-pi">π 系列的学习计划</a>往下学，学完在仿真里跑通一个模型。</span><span lang="en">Following my <a href="#blog-pi">reading plan for the π series</a> in my spare time, then getting one of the models to run in simulation.</span></dd></div>
+    <div><dt><span lang="zh">把一件事做完</span><span lang="en">Finishing one thing</span></dt><dd><span lang="zh">做到真机上。现在 Spot 的多障碍物版本还没上过真机，G1 也才刚开始。</span><span lang="en">All the way to the real robot. The Spot version with several obstacles has not been on the robot yet, and the G1 project has only just begun.</span></dd></div>
+    <div><dt><span lang="zh">工作</span><span lang="en">Work</span></dt><dd><span lang="zh">去到一个理想的职位，实现自己的价值。</span><span lang="en">A job I really want, where I can be of value.</span></dd></div>
+  </dl>
   <h2 id="about-off"><span lang="zh">兴趣</span><span lang="en">Interests</span></h2>
   <p><span lang="zh">喜欢足球、羽毛球和乒乓球，也喜欢徒步、旅行和摄影。</span><span lang="en">Football, badminton, table tennis, hiking, travelling and photography.</span></p>
   <h2 id="about-places"><span lang="zh">去过的地方</span><span lang="en">Places</span></h2>
@@ -621,7 +678,7 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
 <dialog id="big" aria-label="照片 / Photo"><img alt=""><p></p></dialog>
 </main>
 
-<footer class="foot"><span>© 2026 Andy</span><a href="https://www.linkedin.com/in/zihua-lin-5938061b8">LinkedIn</a></footer>
+<footer class="foot"><span>© 2027 Andy</span><a href="https://www.linkedin.com/in/zihua-lin-5938061b8">LinkedIn</a></footer>
 
 <script>
 /* 页面切换：#thesis 这样的地址显示对应的一页；地址指向页内小标题时，先显示那一页再滚过去 */
