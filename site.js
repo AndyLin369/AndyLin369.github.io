@@ -121,7 +121,7 @@ const L=DATA.loss,chart=(svg,panels)=>{const paint=()=>{
     txt(0,15,t(...q.name),'start','c-name');
     for(const s of q.s){for(const d of s.d)el('path',{d:line(d.map((v,j)=>[X(s.at(j)),Y(v)])),class:s.c},g);if(s.say)txt(X(s.p[0]),Y(s.p[1]),t(...s.say),'end',s.c==='c-learn'?'c-pri':'c-name')}})};
   new ResizeObserver(paint).observe(svg);redraw.push(paint)},k=j=>j?j*1000-500:100,r=j=>(j+1)*1000;
-chart($('#loss1'),[{name:['训练损失','Training loss'],x:30000,xt:[0,10000,20000,30000],y:[.13,4.2],ticks:[.2,.5,1,2,4],s:[{d:L.mc,at:k,c:'c-base',say:['输入：规划器的指令','input: planner command'],p:[29700,.68]},{d:L.ex,at:k,c:'c-learn',say:['输入：真正执行的动作','input: executed motion'],p:[29700,.24]}]}]);
+chart($('#loss1'),[{name:['训练损失','Training loss'],x:30000,xt:[0,10000,20000,30000],y:[.13,4.2],ticks:[.2,.5,1,2,4],s:[{d:L.mc,at:k,c:'c-base',say:['输入：规划器的指令','input: planner command'],p:[29700,.68]},{d:L.ex,at:k,c:'c-learn',say:['输入：实际执行的动作','input: executed motion'],p:[29700,.24]}]}]);
 chart($('#loss2'),[{name:['LeWorldModel 训练损失','LeWorldModel training loss'],x:30000,xt:[0,15000,30000],y:[.08,8],ticks:[.1,.3,1,3],s:[{d:L.lw,at:k,c:'c-learn'}]},{name:['读出当前位置的损失','Loss of reading out positions'],l:52,x:10000,xt:[0,5000,10000],y:[.0002,.2],ticks:[.001,.01,.1],s:[{d:[L.lat],at:r,c:'c-learn',say:['从潜向量读','from the latent vector'],p:[9900,.022]},{d:[L.raw],at:r,c:'c-base',say:['直接读状态','from the raw state'],p:[9900,.0021]}]}]);
 }
 
@@ -216,7 +216,7 @@ for(const[p,a,b,dx,an]of[[m.E,'埃尔朗根，纽伦堡','Erlangen, Nuremberg',-
 
 /* ---- 摄影：photos/list.js 里有照片就显示照片，没有就留空位 ---- */
 const shots=()=>{
-  $('#shots').replaceChildren(...(PHOTOS.length?PHOTOS:[0,0,0]).map(p=>{
+  $('#shots').replaceChildren(...PHOTOS.map(p=>{
     if(!p)return document.createElement('div');
     const f=document.createElement('figure'),im=new Image,c=document.createElement('figcaption');
     im.src=p.src;im.loading='lazy';im.alt=c.textContent=t(p.zh,p.en);f.append(im,c);return f}));
