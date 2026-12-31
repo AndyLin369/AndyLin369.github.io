@@ -206,22 +206,27 @@ const paint=()=>{
 new ResizeObserver(paint).observe(svg);redraw.push(paint);
 }
 
-/* ---- 地图 ---- */
-{
-const m=DATA.map,svg=$('#map');
-el('path',{d:m.grid,class:'m-grid'},svg);el('path',{d:m.land,class:'m-land'},svg);el('path',{d:m.arc,class:'m-arc'},svg);
-for(const[p,a,b,dx,an]of[[m.E,'埃尔朗根，纽伦堡','Erlangen, Nuremberg',-62,'start'],[m.S,'沈阳','Shenyang',0,'middle']]){
-  el('circle',{cx:p[0],cy:p[1],r:5},svg);const x=el('text',{x:p[0]+dx,y:p[1]+36,'text-anchor':an},svg),f=()=>x.textContent=t(a,b);f();redraw.push(f)}
+/* ---- 地图：去过的地方，欧洲和中国各一张 ---- */
+for(const[k,id]of[['eu','#mapEU'],['cn','#mapCN']]){
+  const m=DATA.map[k],svg=$(id);
+  el('path',{d:m.grid,class:'m-grid'},svg);el('path',{d:m.land,class:'m-land'},svg);
+  for(const[x,y]of m.p)el('circle',{cx:x,cy:y,r:3.7},svg);
+  for(const[x,y,a,b,dx,dy,an]of m.p){const q=el('text',{x:x+dx,y:y+dy,'text-anchor':an},svg),f=()=>q.textContent=t(a,b);f();redraw.push(f)}
 }
 
-/* ---- 摄影：photos/list.js 里有照片就显示照片，没有就留空位 ---- */
+/* ---- 摄影：photos/list.js 里有照片就显示照片，点开看大图，左右键换一张 ---- */
+{
+const big=$('#big'),im=big.querySelector('img'),cap=big.querySelector('p');let at=0;
+const show=i=>{at=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[at];im.src=`photos/${p.n}.webp`;im.alt=cap.textContent=t(p.zh,p.en)};
 const shots=()=>{
-  $('#shots').replaceChildren(...PHOTOS.map(p=>{
-    if(!p)return document.createElement('div');
-    const f=document.createElement('figure'),im=new Image,c=document.createElement('figcaption');
-    im.src=p.src;im.loading='lazy';im.alt=c.textContent=t(p.zh,p.en);f.append(im,c);return f}));
-  $('#shotsNote').hidden=PHOTOS.length>0};
+  $('#shots').replaceChildren(...PHOTOS.map((p,i)=>{
+    const b=document.createElement('button'),k=new Image;b.type='button';b.style.setProperty('--r',p.r);
+    k.src=`photos/${p.n}-s.webp`;k.loading='lazy';k.alt=t(p.zh,p.en);b.append(k);b.onclick=()=>{show(i);big.showModal()};return b}));
+  $('#shotsNote').hidden=!PHOTOS.length};
 shots();redraw.push(shots);
+big.onclick=()=>big.close();
+big.onkeydown=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
+}
 
 /* ---- 项目页右侧的目录 ---- */
 for(const v of document.querySelectorAll('.doc')){

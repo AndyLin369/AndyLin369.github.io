@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://andylin369.github.io/">
 <meta property="og:image" content="https://andylin369.github.io/assets/avatar.jpg">
 <link rel="icon" href="assets/avatar.jpg">
-<link rel="stylesheet" href="style.css?v=f29d906a">
+<link rel="stylesheet" href="style.css?v=be91b677">
 <script>
 // 浏览器语言里有中文就显示中文，否则显示英文；手动切换过就记住
 {let l;try{l=localStorage.lang}catch(e){}
@@ -600,18 +600,25 @@ document.documentElement.lang=l==='en'?'en':'zh-CN';document.documentElement.cla
   <p><span lang="zh">以后想继续做机器人的规划控制和世界模型，希望做出来的东西能在真机上稳定地跑。</span><span lang="en">I would like to keep working on planning, control and world models for robots, and to build things that run reliably on real hardware.</span></p>
   <h2 id="about-skills"><span lang="zh">工具和语言</span><span lang="en">Tools and languages</span></h2>
   <p><span lang="zh">项目里用到 Python、PyTorch、MuJoCo、C++、GRAMPC、Spot&nbsp;SDK 和 COLMAP。中文是母语，日常做研究用英语。</span><span lang="en">My projects use Python, PyTorch, MuJoCo, C++, GRAMPC, the Spot&nbsp;SDK and COLMAP. Chinese is my first language, and I work in English.</span></p>
+  <h2 id="about-fairs"><span lang="zh">展会和兼职</span><span lang="en">Trade fairs and side jobs</span></h2>
+  <p><span lang="zh">做过十几个展会的中英翻译，有 Intersolar、纽伦堡发明展（iENA）、嵌入式展（embedded world）、功率半导体展（PCIM）、汉诺威工业展（Hannover Messe）和自动化展等。也做过展台搭建和地陪。</span><span lang="en">I have interpreted between Chinese and English at more than ten trade fairs, including Intersolar, iENA in Nuremberg, embedded world, PCIM, Hannover Messe and automation fairs. I have also helped build exhibition stands and worked as a local guide.</span></p>
   <h2 id="about-off"><span lang="zh">兴趣</span><span lang="en">Interests</span></h2>
-  <p><span lang="zh">喜欢足球、羽毛球和乒乓球，也喜欢徒步和旅行。</span><span lang="en">Football, badminton, table tennis, hiking and travelling.</span></p>
+  <p><span lang="zh">喜欢足球、羽毛球和乒乓球，也喜欢徒步、旅行和摄影。</span><span lang="en">Football, badminton, table tennis, hiking, travelling and photography.</span></p>
   <h2 id="about-places"><span lang="zh">去过的地方</span><span lang="en">Places</span></h2>
-  <svg id="map" viewBox="0 0 760 400" role="img" aria-label="沈阳到埃尔朗根的航线 / Route from Shenyang to Erlangen"></svg>
-  <p><span lang="zh">本科四年在沈阳，现在住在埃尔朗根。2026 年在纽伦堡的 PCIM 展会上做过中英翻译。其他地方以后再补。</span><span lang="en">I spent four years in Shenyang and live in Erlangen now. In 2026 I interpreted between Chinese and English at the PCIM trade fair in Nuremberg. More places later.</span></p>
+  <div class="maps">
+    <svg id="mapEU" viewBox="0 0 470 460" role="img" aria-label="欧洲去过的地方 / Places in Europe"></svg>
+    <svg id="mapCN" viewBox="0 0 330 460" role="img" aria-label="国内去过的地方 / Places in China"></svg>
+  </div>
+  <p><span lang="zh">家在广州，本科四年在沈阳，现在住在埃尔朗根。广东基本走遍了，香港、澳门、广西、东北、北京、上海、江西、甘肃和成都也去过。</span><span lang="en">My home is Guangzhou, I spent four years in Shenyang, and I live in Erlangen now. I have been all over Guangdong, and to Hong Kong, Macau, Guangxi, the northeast, Beijing, Shanghai, Jiangxi, Gansu and Chengdu.</span></p>
+  <p><span lang="zh">来德国以后，这边的大城市去了个遍，还去过冰岛、巴黎、马赛、米兰、罗马、梵蒂冈、那不勒斯、马耳他、巴塞罗那、马略卡、特内里费、阿尔巴尼亚和突尼斯。</span><span lang="en">Since moving to Germany I have seen its big cities, and travelled to Iceland, Paris, Marseille, Milan, Rome, the Vatican, Naples, Malta, Barcelona, Mallorca, Tenerife, Albania and Tunis.</span></p>
   <h2 id="about-photos"><span lang="zh">摄影</span><span lang="en">Photography</span></h2>
   <div class="shots" id="shots"></div>
-  <p class="note" id="shotsNote"><span lang="zh">照片整理好就放上来。</span><span lang="en">Photos will go here once they are sorted.</span></p>
+  <p class="note" id="shotsNote"><span lang="zh">在冰岛、阿尔巴尼亚和柏林拍的，点开看大图。</span><span lang="en">Taken in Iceland, Albania and Berlin. Click to enlarge.</span></p>
   <h2 id="about-contact"><span lang="zh">联系</span><span lang="en">Contact</span></h2>
   <!-- 邮箱：确定用哪个以后，在下面加一行 -->
   <p><a href="https://www.linkedin.com/in/zihua-lin-5938061b8">LinkedIn</a></p>
 </div></div>
+<dialog id="big" aria-label="照片 / Photo"><img alt=""><p></p></dialog>
 </main>
 
 <footer class="foot"><span>© 2026 Andy</span><a href="https://www.linkedin.com/in/zihua-lin-5938061b8">LinkedIn</a></footer>
@@ -637,8 +644,8 @@ document.querySelector('.brand').addEventListener('click',()=>{homeY=0;if(now===
 addEventListener('hashchange',go);addEventListener('relabel',title);go();
 }
 </script>
-<script src="photos/list.js"></script>
-<script src="data.js?v=a21e65ed"></script>
-<script src="site.js?v=5c8b83fd"></script>
+<script src="photos/list.js?v=04fff979"></script>
+<script src="data.js?v=fa76815a"></script>
+<script src="site.js?v=bfc13ec8"></script>
 </body>
 </html>
