@@ -57,6 +57,7 @@ a:hover>.go{color:var(--pri);transform:translateX(3px)}
 .sec>h2{margin:0;font-size:20px;line-height:1.45}
 .btn{display:inline-flex;align-items:center;gap:7px;width:fit-content;min-height:38px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--text);font-size:14.5px;font-weight:500;line-height:1.2;text-decoration:none}
 .more{display:flex;margin:4px 0 0 auto}
+.more.all{margin-top:14px}
 .cards{display:grid;gap:12px}
 .card,.post{display:block;position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
 .card{padding:17px 24px 16px}
@@ -83,7 +84,7 @@ a.card:hover,.post:hover{color:inherit;border-color:color-mix(in srgb,var(--pri)
 .doc h2,.read h2{margin:42px 0 8px;font-size:20px;line-height:1.5}
 .meta{margin-bottom:0;color:var(--dim);font-size:14.5px;line-height:1.7}
 .read>.meta{margin-block-end:24px}
-.read>h2{margin-inline:auto}
+.read>h2,.read>.tw.mid{margin-inline:auto}
 .note{color:var(--dim);font-size:14px;line-height:1.8}
 .toc{position:sticky;top:96px;align-self:start;margin-top:104px;font-size:14.5px}
 .toc b{display:block;padding:0 12px 8px;font-size:15px}
